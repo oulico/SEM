@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "postinstall": "jetify && patch-package",
+    "postinstall": "jetify && patch-package && node scripts/postinstall_fix.js",
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "start": "react-native start",
