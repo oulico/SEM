@@ -11,7 +11,7 @@ Cloudflare R2 로 밀어넣기 위한 스테이징 단계. rclone 업로드는 s
   mirror/<package>/<version>/<파일명> 로 복사하고, 카탈로그의 해당 variant 에
   url / size / sha256 / status=mirrored 를 채운 새 카탈로그(catalog/apps.mirrored.json)를 쓴다.
 """
-import argparse, hashlib, json, os, pathlib, shutil, datetime, zipfile
+import argparse, hashlib, json, os, pathlib, shutil, datetime, sys, zipfile
 
 
 def sha256(path, chunk=1 << 20):
@@ -28,6 +28,8 @@ def main():
     ap.add_argument("--files", nargs="+", required=True, help="path:package:version")
     ap.add_argument("--out", default="mirror/")
     ap.add_argument("--public-base", default="", help="예: https://pub-xxxx.r2.dev")
+    ap.add_argument("--flat", action="store_true",
+                    help="공개 URL에 하위경로 없이 파일명만 사용(GitHub Releases 자산용)")
     args = ap.parse_args()
 
     cat = json.load(open(args.catalog))
@@ -62,8 +64,23 @@ def main():
                     }
         except Exception:
             meta_extra = {"format": "apk"}
+
+        # 단일 APK 는 aapt2 로 minSdk/versionCode 를 실측한다(없으면 앱이 호환성 판정을 못 한다).
+        if not meta_extra.get("min_sdk"):
+            try:
+                sys.path.insert(0, str(pathlib.Path(__file__).parent))
+                from apk_probe import probe
+                info = probe(str(dst))
+                meta_extra.update({
+                    "min_sdk": int(info["min_sdk"]) if info.get("min_sdk") else None,
+                    "target_sdk": int(info["target_sdk"]) if info.get("target_sdk") else None,
+                    "version_code": info.get("version_code") or meta_extra.get("version_code"),
+                    "abis": info.get("abis") or [],
+                })
+            except Exception as e:
+                print(f"   (aapt2 프로브 실패: {e})")
         size = dst.stat().st_size
-        key = f"{pkg}/{ver}/{dst.name}"
+        key = dst.name if args.flat else f"{pkg}/{ver}/{dst.name}"
         url = (args.public_base.rstrip("/") + "/" + key) if args.public_base else key
 
         target = next((a for a in cat["apps"] if a["package"] == pkg), None)

@@ -1,6 +1,6 @@
 {
  "notice": {
-  "id": 2026112922,
+  "id": 2026112923,
   "context": "카탈로그가 자동 생성되었습니다. 문의는 저장소 이슈로."
  },
  "update_version": "1.0.06",
@@ -14,7 +14,7 @@
    "label": "리디",
    "package": "com.initialcoms.ridi",
    "icon_url": "https://raw.githubusercontent.com/oulico/SEM/main/catalog/icon_placeholder.png",
-   "apk_url": "https://d.apkpure.com/b/XAPK/com.initialcoms.ridi?versionCode=2026001476",
+   "apk_url": "https://github.com/oulico/SEM/releases/download/mirror-2026-11/ridi-26.2.1.xapk",
    "apk_size": 127068496,
    "icon_version": 0,
    "version": "26.2.1",
@@ -45,6 +45,23 @@
    "format": "xapk"
   },
   {
+   "label": "밀리의 서재 E ink",
+   "package": "kr.co.millie.eink",
+   "icon_url": "https://raw.githubusercontent.com/oulico/SEM/main/catalog/icon_placeholder.png",
+   "apk_url": "https://github.com/oulico/SEM/releases/download/mirror-2026-11/millie-eink-2.1.0.0.apk",
+   "apk_size": 56512611,
+   "icon_version": 0,
+   "version": "2.1.0.0",
+   "version_code": "210",
+   "date": "2026-11-29",
+   "date_count": 0,
+   "is_update_target": true,
+   "update_history": "https://raw.githubusercontent.com/oulico/SEM/main/catalog/app/kr.co.millie.eink/update_history.json",
+   "minimum_android_sdk": 19,
+   "sha256": "d72c49fe63f98af3972054cee62e4a6c5edd92061e0aed159ec289da96673d8d",
+   "format": null
+  },
+  {
    "label": "교보eBook",
    "package": "com.kyobo.ebook.common.b2c",
    "icon_url": "https://raw.githubusercontent.com/oulico/SEM/main/catalog/icon_placeholder.png",
@@ -60,6 +77,23 @@
    "minimum_android_sdk": 24,
    "sha256": null,
    "format": "xapk"
+  },
+  {
+   "label": "교보eBook EInk",
+   "package": "com.kyobo.ebook.eink",
+   "icon_url": "https://raw.githubusercontent.com/oulico/SEM/main/catalog/icon_placeholder.png",
+   "apk_url": "https://github.com/oulico/SEM/releases/download/mirror-2026-11/kyobo-eink-1.1.2.apk",
+   "apk_size": 79047854,
+   "icon_version": 0,
+   "version": "1.1.2",
+   "version_code": "12",
+   "date": "2026-11-29",
+   "date_count": 0,
+   "is_update_target": true,
+   "update_history": "https://raw.githubusercontent.com/oulico/SEM/main/catalog/app/com.kyobo.ebook.eink/update_history.json",
+   "minimum_android_sdk": 21,
+   "sha256": "a52f59ef8aa2b4335bedb102bd7363fba94f12b2238ed555e0494e9139c8b96e",
+   "format": null
   },
   {
    "label": "예스24 eBook",
@@ -82,7 +116,7 @@
    "label": "알라딘 eBook",
    "package": "kr.co.aladin.ebook",
    "icon_url": "https://raw.githubusercontent.com/oulico/SEM/main/catalog/icon_placeholder.png",
-   "apk_url": "https://raw.githubusercontent.com/oulico/SEM/main/catalog/kr.co.aladin.ebook/2026.6.11/aladin.xapk",
+   "apk_url": "https://github.com/oulico/SEM/releases/download/mirror-2026-11/aladin.xapk",
    "apk_size": 112423805,
    "icon_version": 0,
    "version": "2026.6.11",
