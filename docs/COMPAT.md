@@ -41,6 +41,7 @@ WebView **138.0.7204.179** (Play 스토어로 업데이트됨), GMS·Play 스토
 | 기존 SEM 위에 덮어쓰기 | ❌ `INSTALL_FAILED_UPDATE_INCOMPATIBLE` (서명 불일치) → **재서명 시 사용자는 삭제 후 설치 필요** |
 | 교보eBook 3.9.14 (최신, minSdk 24) | ✅ `install-multiple` 설치 → 실행 → 온보딩 렌더 (E-ink 가독 OK) |
 | 리디 26.11.4 (minSdk 32) | ❌ `INSTALL_FAILED_OLDER_SDK` |
+| 예스24 eBook 3.4.47 (최신, minSdk 26) | ✅ `install-multiple`(base+arm64+ko+xxhdpi) 설치 → 실행 → 권한안내·온보딩 렌더 |
 | SEM 다운로드 버튼 | ⚠️ "진행 중" 표시 후 40초 뒤 조용히 원상복귀 (서버 사망, 에러 메시지 없음) |
 
 E-ink UI 관찰(개선 후보): 하단 플로팅 버튼(새로고침/좌우 화살표)이 목록 항목 아이콘과 겹침, 진행률 바 대비 낮음, 버전/용량 보조텍스트가 작음.

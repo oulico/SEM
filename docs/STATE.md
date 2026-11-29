@@ -32,6 +32,11 @@ _최종 갱신: 2026-11-29_
 3. **JDK**: sdkmanager 최신판은 JDK17 필요, AGP 4.2.2/Gradle 6.9 빌드는 JDK11 필요 → 둘 다 로컬 보관(`toolchain/jdk11`, `toolchain/jdk17`).
 
 
+## Nova 2 설치 검증 완료 목록
+- 교보eBook 3.9.14 (2026 최신, minSdk 24) — 실행 확인
+- 예스24 eBook 3.4.47 (2026 최신, minSdk 26) — 실행 확인
+- 두 앱 모두 XAPK(스플릿) 배포 → **앱 내 설치를 위해 스플릿 설치 지원 필수**
+
 ## 다음 (P1)
 
 - [ ] `catalog/apps.json` 스키마 v2 정의 + 구 포맷 변환기
