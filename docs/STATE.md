@@ -61,4 +61,4 @@ adb -s ce031713a39650d10c install -r app-arm64-v8a-release.apk
 - [x] 최신판 minSdk 실측: 리디 32 / 밀리 29 / 교보 24 / 예스24 26 / 알라딘 26 → `docs/COMPAT.md`
 - [x] API 28 실기기(S8) 검증: 교보eBook 3.9.14 설치·실행 성공 / 리디 26.11.4는 INSTALL_FAILED_OLDER_SDK
 - [x] 코드리뷰 `docs/REVIEW.md` — 블로커 3건(스플릿 설치 불가·카탈로그 무서명·TLS 검증 우회)
-- [ ] **Nova 2 실물 검증 미실시** (adb 연결된 기기는 Galaxy S8뿐). 연결되면: 설치→목록 렌더→앱 설치 플로우→E-ink 잔상 확인
+- [x] **Nova 2 실물 검증 완료** (SEM 실행·카탈로그 로드·최신 교보eBook 설치/실행 성공, 리디 최신은 불가 확인) (adb 연결된 기기는 Galaxy S8뿐). 연결되면: 설치→목록 렌더→앱 설치 플로우→E-ink 잔상 확인

@@ -29,3 +29,20 @@ INSTALL_FAILED_OLDER_SDK: ... Requires newer sdk version #32 (current version is
 - 2026년 기준 주요 이북 앱은 **XAPK(=AAB 스플릿) 배포**가 기본.
 - SEM의 설치 모듈 `react-native-apk-installer-n`은 `Intent.ACTION_VIEW`로 **단일 파일만** 설치한다 (`RNApkInstallerNModule.java:31-46`).
 - 따라서 카탈로그를 아무리 최신으로 채워도 **스플릿 앱은 설치 불가**. `PackageInstaller` 세션 + `install-multiple`(base + config.*) 구현이 P1 필수 항목.
+
+## Nova 2 실물 검증 (2026-11-29, serial cbcf9ba5)
+
+기기: `Nova2 / Onyx / Android 9 / API 28 / arm64-v8a,armeabi-v7a / 1404×1872 @300dpi`
+WebView **138.0.7204.179** (Play 스토어로 업데이트됨), GMS·Play 스토어 설치됨 → "구버전 WebView 흰화면" 리스크는 없음.
+
+| 시험 | 결과 |
+|---|---|
+| SEM 1.0.06 (우리 빌드) 설치·실행 | ✅ 카탈로그 32개 로드, 설치된 앱 감지(Kindle/교보eInk/밀리eInk 버전 표시) |
+| 기존 SEM 위에 덮어쓰기 | ❌ `INSTALL_FAILED_UPDATE_INCOMPATIBLE` (서명 불일치) → **재서명 시 사용자는 삭제 후 설치 필요** |
+| 교보eBook 3.9.14 (최신, minSdk 24) | ✅ `install-multiple` 설치 → 실행 → 온보딩 렌더 (E-ink 가독 OK) |
+| 리디 26.11.4 (minSdk 32) | ❌ `INSTALL_FAILED_OLDER_SDK` |
+| SEM 다운로드 버튼 | ⚠️ "진행 중" 표시 후 40초 뒤 조용히 원상복귀 (서버 사망, 에러 메시지 없음) |
+
+E-ink UI 관찰(개선 후보): 하단 플로팅 버튼(새로고침/좌우 화살표)이 목록 항목 아이콘과 겹침, 진행률 바 대비 낮음, 버전/용량 보조텍스트가 작음.
+
+비고: 기기 Wi-Fi가 꺼진 상태였고, 켠 뒤에야 카탈로그가 로드됨(앱이 네트워크 없음 배너만 띄우고 재시도 없음).
