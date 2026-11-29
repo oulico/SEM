@@ -11,7 +11,7 @@ Cloudflare R2 로 밀어넣기 위한 스테이징 단계. rclone 업로드는 s
   mirror/<package>/<version>/<파일명> 로 복사하고, 카탈로그의 해당 variant 에
   url / size / sha256 / status=mirrored 를 채운 새 카탈로그(catalog/apps.mirrored.json)를 쓴다.
 """
-import argparse, hashlib, json, os, pathlib, shutil, datetime
+import argparse, hashlib, json, os, pathlib, shutil, datetime, zipfile
 
 
 def sha256(path, chunk=1 << 20):
@@ -46,6 +46,22 @@ def main():
         if not dst.exists() or dst.stat().st_size != src_p.stat().st_size:
             shutil.copy2(src_p, dst)
         digest = sha256(dst)
+
+        # XAPK(zip) 이면 manifest.json 에서 min_sdk / version_code / splits 를 그대로 가져온다.
+        meta_extra = {}
+        try:
+            with zipfile.ZipFile(dst) as zf:
+                if "manifest.json" in zf.namelist():
+                    m = json.loads(zf.read("manifest.json").decode("utf-8-sig"))
+                    meta_extra = {
+                        "min_sdk": int(m["min_sdk_version"]) if m.get("min_sdk_version") else None,
+                        "target_sdk": int(m["target_sdk_version"]) if m.get("target_sdk_version") else None,
+                        "version_code": m.get("version_code"),
+                        "splits": m.get("split_configs") or [],
+                        "format": "xapk",
+                    }
+        except Exception:
+            meta_extra = {"format": "apk"}
         size = dst.stat().st_size
         key = f"{pkg}/{ver}/{dst.name}"
         url = (args.public_base.rstrip("/") + "/" + key) if args.public_base else key
@@ -58,6 +74,7 @@ def main():
         if v is None:
             v = {"version": ver, "min_sdk": None, "abis": [], "patches": []}
             target["variants"].append(v)
+        v.update(meta_extra)
         v.update({"url": url, "size": size, "sha256": digest, "status": "mirrored",
                   "last_check": today, "source": {"type": "mirror", "name": "cloudflare-r2"}})
         print(f"✔ {pkg} {ver}: {size/1e6:.1f}MB sha256={digest[:16]}… → {dst}")
