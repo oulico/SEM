@@ -54,3 +54,11 @@ cd android && ./gradlew assembleRelease        # → app/build/outputs/apk/relea
 python3 ~/Work/SEM/repo/scripts/catalog_audit.py ~/Work/SEM/data/catalog_update_snapshot_2602.json
 adb -s ce031713a39650d10c install -r app-arm64-v8a-release.apk
 ```
+
+## 2026-11-29 세션 2 — 호환성 실측 + 코드리뷰
+
+- [x] `scripts/xapk_meta.py`: 원격 XAPK의 manifest.json만 Range로 읽어 minSdk/versionCode/splits 확인 (전체 다운로드 불필요)
+- [x] 최신판 minSdk 실측: 리디 32 / 밀리 29 / 교보 24 / 예스24 26 / 알라딘 26 → `docs/COMPAT.md`
+- [x] API 28 실기기(S8) 검증: 교보eBook 3.9.14 설치·실행 성공 / 리디 26.11.4는 INSTALL_FAILED_OLDER_SDK
+- [x] 코드리뷰 `docs/REVIEW.md` — 블로커 3건(스플릿 설치 불가·카탈로그 무서명·TLS 검증 우회)
+- [ ] **Nova 2 실물 검증 미실시** (adb 연결된 기기는 Galaxy S8뿐). 연결되면: 설치→목록 렌더→앱 설치 플로우→E-ink 잔상 확인
