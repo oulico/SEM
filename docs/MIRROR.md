@@ -90,3 +90,11 @@ export const CATALOG_URL = 'https://<R2_PUBLIC_BASE>/catalog/update.json';
 2. **`icon_url` 이 null 이면** 아이콘 다운로드 단계에서 같은 방식으로 죽는다 → placeholder 아이콘을 넣는다.
 3. **GitHub raw 는 `Cache-Control: max-age=300`** 이라 갱신이 최대 5분 늦게 보인다 → 앱이 카탈로그를 요청할 때
    `?v=<timestamp>` 캐시버스터를 붙인다(`src/MainScreen.js`). R2 커스텀 도메인은 캐시 규칙을 직접 제어할 수 있어 더 안전.
+
+## 현재 운영 상태 (2026-11-29)
+
+- **미러 호스팅: GitHub Releases** (`mirror-2026-11`) — 자산 4개, 전부 HTTP 200 확인.
+  `https://github.com/<user>/SEM/releases/download/mirror-2026-11/<파일명>`
+- 카탈로그: `catalog/update.json` (15개 앱) → 앱이 GitHub raw에서 로드, 캐시버스터 적용.
+- R2는 **결제수단 등록이 필수**라 보류(무료 한도여도 카드 요구). 자격증명이 준비되면
+  `scripts/r2_publish.sh mirror/` 후 `mirror_stage.py --public-base <R2 도메인>` 재실행만 하면 URL이 일괄 치환된다.
