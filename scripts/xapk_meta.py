@@ -9,7 +9,7 @@ zip의 중앙 디렉터리는 파일 끝에 있으므로, 끝부분만 받아 �
 
 출력(JSON): package, version_name, version_code, min_sdk, target_sdk, splits, base_apk, url
 """
-import io, json, sys, urllib.request, zipfile
+import io, json, pathlib, sys, urllib.request, zipfile
 
 UA = "Mozilla/5.0 (Linux; Android 9) SEM-Meta/0.1"
 
@@ -74,7 +74,7 @@ def meta(src):
             zf = zipfile.ZipFile(io.BufferedReader(f, buffer_size=1 << 16))
         else:
             zf = zipfile.ZipFile(src)
-            out["size"] = None
+            out["size"] = pathlib.Path(src).stat().st_size
         names = zf.namelist()
         out["entries"] = len(names)
         if "manifest.json" in names:  # XAPK
