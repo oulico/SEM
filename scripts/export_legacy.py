@@ -8,7 +8,7 @@
   python3 scripts/export_legacy.py --catalog catalog/apps.json --out catalog/update.json \
       --public-base https://pub-xxxx.r2.dev
 """
-import argparse, json, datetime
+import argparse, json, datetime, pathlib
 
 
 def pick(variants, api=28):
@@ -26,6 +26,7 @@ def main():
     ap.add_argument("--out", default="catalog/update.json")
     ap.add_argument("--public-base", default="")
     ap.add_argument("--api", type=int, default=28)
+    ap.add_argument("--app-dir", default="", help="앱별 update_history.json 을 쓸 디렉터리")
     args = ap.parse_args()
 
     cat = json.load(open(args.catalog))
@@ -50,7 +51,7 @@ def main():
             "date_count": 0,
             "is_update_target": True,
             # legacy 앱은 이 URL을 무조건 다운로드한다(빈 문자열이면 새로고침 전체가 실패).
-            "update_history": a.get("update_history") or f"{(args.public_base or '').rstrip('/')}/app/{a['package']}/update_history.json",
+            "update_history": f"{(args.public_base or '').rstrip('/')}/app/{a['package']}/update_history.json",
             "minimum_android_sdk": v.get("min_sdk"),
             "sha256": v.get("sha256"),
             "format": v.get("format"),
@@ -67,6 +68,14 @@ def main():
         "update_minimum_version_code": 0,
         "app": apps,
     }
+    if args.app_dir:
+        import os
+        for x in apps:
+            d = pathlib.Path(args.app_dir) / "app" / x["package"]
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "update_history.json").write_text(json.dumps(
+                {"context": f"[{x['label']}] {x['version']} 기준 카탈로그"}, ensure_ascii=False))
+
     json.dump(doc, open(args.out, "w"), ensure_ascii=False, indent=1)
     print(f"{args.out}: {len(apps)}개 앱 (API {args.api} 기준 최적 버전)")
 
