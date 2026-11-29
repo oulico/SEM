@@ -81,3 +81,12 @@ export const CATALOG_URL = 'https://<R2_PUBLIC_BASE>/catalog/update.json';
 - [ ] 다운로드 직후 `sha256` 검증 후 설치 (현재 미구현)
 - [ ] R2 앞단 캐시 규칙(ETag/Immutable) — 객체 키가 `<pkg>/<version>/<file>` 라 immutable 지정 가능
 - [ ] 오래된 버전 자동 정리(수명 주기 규칙)
+
+## 함정 (실기기에서 발견, 2026-11-29)
+
+1. **카탈로그 각 앱의 `update_history` 가 비었거나 상대경로면 새로고침 전체가 무음 실패**한다.
+   `RNFS.downloadFile` 이 `MalformedURLException: no protocol` 을 내고, Promise.all 이 reject 되어 목록이 갱신되지 않는다.
+   → `scripts/export_legacy.py` 가 항상 절대 URL(`<public-base>/app/<pkg>/update_history.json`)을 쓰고 해당 파일도 생성한다.
+2. **`icon_url` 이 null 이면** 아이콘 다운로드 단계에서 같은 방식으로 죽는다 → placeholder 아이콘을 넣는다.
+3. **GitHub raw 는 `Cache-Control: max-age=300`** 이라 갱신이 최대 5분 늦게 보인다 → 앱이 카탈로그를 요청할 때
+   `?v=<timestamp>` 캐시버스터를 붙인다(`src/MainScreen.js`). R2 커스텀 도메인은 캐시 규칙을 직접 제어할 수 있어 더 안전.

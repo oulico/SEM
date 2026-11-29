@@ -866,7 +866,8 @@ const MainScreen = ({navigation, route}) => {
 
 
       // download update.json
-      const url = CATALOG_URL;
+      // GitHub raw / CDN 캐시 회피 (max-age 300s 로 갱신이 늦게 반영되는 문제)
+      const url = `${CATALOG_URL}${CATALOG_URL.includes('?') ? '&' : '?'}v=${Date.now()}`;
       const downloadfilePath = `file://${RNFS.CachesDirectoryPath}/update.json`;
 
       // update.json이 이미 있는 경우 삭제
