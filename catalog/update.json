@@ -13,7 +13,7 @@
   {
    "label": "리디",
    "package": "com.initialcoms.ridi",
-   "icon_url": null,
+   "icon_url": "https://raw.githubusercontent.com/oulico/SEM/main/catalog/icon_placeholder.png",
    "apk_url": "https://d.apkpure.com/b/XAPK/com.initialcoms.ridi?version=latest",
    "apk_size": 152015144,
    "icon_version": 0,
@@ -30,7 +30,7 @@
   {
    "label": "밀리의 서재",
    "package": "kr.co.millie.millieshelf",
-   "icon_url": null,
+   "icon_url": "https://raw.githubusercontent.com/oulico/SEM/main/catalog/icon_placeholder.png",
    "apk_url": "https://d.apkpure.com/b/XAPK/kr.co.millie.millieshelf?version=latest",
    "apk_size": 338639127,
    "icon_version": 0,
@@ -47,7 +47,7 @@
   {
    "label": "교보eBook",
    "package": "com.kyobo.ebook.common.b2c",
-   "icon_url": null,
+   "icon_url": "https://raw.githubusercontent.com/oulico/SEM/main/catalog/icon_placeholder.png",
    "apk_url": "https://d.apkpure.com/b/XAPK/com.kyobo.ebook.common.b2c?version=latest",
    "apk_size": 125903377,
    "icon_version": 0,
@@ -64,7 +64,7 @@
   {
    "label": "예스24 eBook",
    "package": "com.yes24.ebook.fourth",
-   "icon_url": null,
+   "icon_url": "https://raw.githubusercontent.com/oulico/SEM/main/catalog/icon_placeholder.png",
    "apk_url": "https://d.apkpure.com/b/XAPK/com.yes24.ebook.fourth?version=latest",
    "apk_size": 185238556,
    "icon_version": 0,
@@ -81,7 +81,7 @@
   {
    "label": "알라딘 eBook",
    "package": "kr.co.aladin.ebook",
-   "icon_url": null,
+   "icon_url": "https://raw.githubusercontent.com/oulico/SEM/main/catalog/icon_placeholder.png",
    "apk_url": "https://raw.githubusercontent.com/oulico/SEM/main/catalog/kr.co.aladin.ebook/2026.6.11/aladin.xapk",
    "apk_size": 112423805,
    "icon_version": 0,
@@ -98,7 +98,7 @@
   {
    "label": "알라딘 전자도서관",
    "package": "kr.co.aladin.elibrary",
-   "icon_url": null,
+   "icon_url": "https://raw.githubusercontent.com/oulico/SEM/main/catalog/icon_placeholder.png",
    "apk_url": "https://d.apkpure.com/b/XAPK/kr.co.aladin.elibrary?version=latest",
    "apk_size": 73754672,
    "icon_version": 0,
@@ -115,7 +115,7 @@
   {
    "label": "북큐브",
    "package": "com.bookcube.bookplayer",
-   "icon_url": null,
+   "icon_url": "https://raw.githubusercontent.com/oulico/SEM/main/catalog/icon_placeholder.png",
    "apk_url": "https://d.apkpure.com/b/XAPK/com.bookcube.bookplayer?version=latest",
    "apk_size": 133941947,
    "icon_version": 0,
@@ -132,7 +132,7 @@
   {
    "label": "카카오페이지",
    "package": "com.kakao.page",
-   "icon_url": null,
+   "icon_url": "https://raw.githubusercontent.com/oulico/SEM/main/catalog/icon_placeholder.png",
    "apk_url": "https://d.apkpure.com/b/XAPK/com.kakao.page?version=latest",
    "apk_size": 121516771,
    "icon_version": 0,
@@ -149,7 +149,7 @@
   {
    "label": "노벨피아",
    "package": "com.novelpia.android.me",
-   "icon_url": null,
+   "icon_url": "https://raw.githubusercontent.com/oulico/SEM/main/catalog/icon_placeholder.png",
    "apk_url": "https://d.apkpure.com/b/XAPK/com.novelpia.android.me?version=latest",
    "apk_size": 20140430,
    "icon_version": 0,
@@ -166,7 +166,7 @@
   {
    "label": "문피아",
    "package": "kr.munpia.forandroid",
-   "icon_url": null,
+   "icon_url": "https://raw.githubusercontent.com/oulico/SEM/main/catalog/icon_placeholder.png",
    "apk_url": "https://d.apkpure.com/b/XAPK/kr.munpia.forandroid?version=latest",
    "apk_size": 28713252,
    "icon_version": 0,
@@ -183,7 +183,7 @@
   {
    "label": "조아라",
    "package": "com.joara.mobile",
-   "icon_url": null,
+   "icon_url": "https://raw.githubusercontent.com/oulico/SEM/main/catalog/icon_placeholder.png",
    "apk_url": "https://d.apkpure.com/b/XAPK/com.joara.mobile?version=latest",
    "apk_size": 42226961,
    "icon_version": 0,
@@ -200,7 +200,7 @@
   {
    "label": "Amazon Kindle",
    "package": "com.amazon.kindle",
-   "icon_url": null,
+   "icon_url": "https://raw.githubusercontent.com/oulico/SEM/main/catalog/icon_placeholder.png",
    "apk_url": "https://d.apkpure.com/b/XAPK/com.amazon.kindle?version=latest",
    "apk_size": 152978367,
    "icon_version": 0,
@@ -217,7 +217,7 @@
   {
    "label": "Libby",
    "package": "com.overdrive.mobile.android.libby",
-   "icon_url": null,
+   "icon_url": "https://raw.githubusercontent.com/oulico/SEM/main/catalog/icon_placeholder.png",
    "apk_url": "https://d.apkpure.com/b/XAPK/com.overdrive.mobile.android.libby?version=latest",
    "apk_size": 4314084,
    "icon_version": 0,

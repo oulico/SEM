@@ -41,7 +41,8 @@ def main():
         apps.append({
             "label": a.get("label") or a["package"],
             "package": a["package"],
-            "icon_url": a.get("icon_url"),
+            # icon_url 이 null 이면 앱이 아이콘 다운로드에서 예외를 내고 새로고침 전체가 실패한다.
+            "icon_url": a.get("icon_url") or f"{(args.public_base or '').rstrip('/')}/icon_placeholder.png",
             "apk_url": url,
             "apk_size": v.get("size"),
             "icon_version": 0,
