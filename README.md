@@ -1,95 +1,98 @@
-# 모두의 이북
-<img src="https://img.shields.io/badge/4.1 ~-3DDB85?style=flat&logo=Android&logoColor=white"> &nbsp;<a href="https://github.com/nerious2/SEM/releases/latest"><img src="https://img.shields.io/github/downloads/nerious2/SEM/latest/total"></a> &nbsp;<a href="https://github.com/nerious2/SEM/blob/main/LICENSE"><img src="https://img.shields.io/github/license/nerious2/SEM"></a>
+# 모두의 이북 Next (SEM Next)
+
+<img src="https://img.shields.io/badge/Onyx%20Boox%20Nova%202-Android%209%20(API%2028)-3DDB85?style=flat&logo=Android&logoColor=white">
+<img src="https://img.shields.io/badge/React%20Native-0.63.4-61DAFB?style=flat&logo=react">
+<img src="https://img.shields.io/badge/license-MIT-blue">
+
+**오닉스 북스 노바 2(Onyx Boox Nova 2, Android 9 / API 28)를 기준으로 만들어진 이북 앱 통합 설치기입니다.**
 
 <img width="90" src="https://github.com/nerious2/SEM/assets/19905566/083744c8-8cab-4cd2-8f89-8f65584d043c">
 
-모두의 이북은 안드로이드 이북 리더 기기에서 편하게 이북 뷰어 앱을 설치할 수 있는 통합 설치 앱입니다.
-&nbsp;
+원본 [nerious2/SEM](https://github.com/nerious2/SEM)(2023-07-11, v1.0.06)은 서버가 내려가고 카탈로그가 2024년 1월에 멈춘 상태였습니다.
+이 포크는 **"최신 앱"이 아니라 "내 기기에서 실제로 작동하는 최신 앱"** 을 설치하는 것을 목표로 다시 만들었습니다.
+
+## 노바 2에서 검증된 결과
+
+2026-11-29, 실제 노바 2(Android 9 / API 28, WebView 138, Play 스토어 있음)에서 확인:
+
+| 앱 | 설치된 버전 | minSdk | 결과 |
+|---|---|---|---|
+| 리디 | **26.2.1** | 28 | ✅ 설치·실행 (홈 화면 정상, 업데이트 팝업은 뒤로가기로 닫힘) |
+| 교보eBook | 3.9.14 | 24 | ✅ 설치·실행 |
+| 예스24 eBook | 3.4.47 | 26 | ✅ 설치·실행 |
+| 알라딘 eBook | 2026.6.11 | 26 | ✅ 앱 내 다운로드 → 설치까지 완료 |
+| 교보eBook EInk | 1.1.2 | 21 | ✅ (기기에서 추출해 미러링) |
+| 밀리의서재 E ink | 2.1.0.0 | 19 | ✅ (기기에서 추출해 미러링) |
+
+**리디 최신판(26.11.4)은 minSdk 32(Android 12L)** 라 노바 2에 설치되지 않습니다.
+리디가 공식적으로 밝힌 Android 9 지원 마지막 계열이 26.2.x 이고, 이 앱은 그 버전을 자동으로 골라 줍니다.
+
+<p>
+  <img width="280" src="docs/images/catalog-nova2.png">
+  <img width="280" src="docs/images/ridi-26.2.1-nova2.png">
+  <img width="280" src="docs/images/kyobo-3.9.14-nova2.png">
+</p>
+
+## 원본과 달라진 점
+
+| 항목 | 원본(1.0.06) | 이 포크 |
+|---|---|---|
+| 카탈로그 | 외부 서버 1곳(현재 사망) | **저장소 내 JSON** + GitHub/CDN, 자동 갱신 파이프라인 |
+| APK 호스팅 | 자체 서버(사망, 링크 32/32 404) | **GitHub Releases 미러**(자체 운영, sha256 기록) |
+| 설치 방식 | 단일 APK만 | **XAPK(AAB 스플릿) 지원** — `PackageInstaller` 세션으로 base+splits 설치 |
+| 버전 선택 | 수기로 적은 단일 버전 | **기기 API별 호환 최고 버전 자동 선택**(minSdk 실측) |
+| 카탈로그 URL | 코드에 하드코딩 | `src/Config.js` 한 곳 + 캐시버스터 |
+
 ## 다운로드 & 설치
 
-<a href="https://github.com/nerious2/SEM/releases/latest">최신버전 다운로드</a>
+1. [Releases](../../releases)에서 기기 ABI에 맞는 APK를 받습니다. (노바 2는 `arm64-v8a`)
+2. 기기에 넣고 설치합니다. 기존 원본 모두의이북이 설치돼 있다면 **서명이 달라 삭제 후 설치**해야 합니다.
+3. 설정 → 앱 → 모두의 이북 → **"알 수 없는 앱 설치" 허용**을 켭니다. (Android 8+ 에서 필요)
+4. Play 프로텍트가 "검사를 위해 앱을 전송할까요?"라고 물으면 **무시하고 설치**를 누릅니다.
 
-Release에서 최신 버전의 apk 파일을 다운로드 받아, 설치를 원하는 기기에 apk 파일을 넣고 설치해주세요.
+> 앱 자체는 안드로이드 4.1(API 16)부터 빌드되지만, **실사용 기준 검증 대상은 노바 2(API 28)** 입니다.
+> 다른 안드로이드 이북 리더기(크레마 등)에서도 동작할 수 있으나 보증하지 않습니다.
 
-모두의 이북은 <b>안드로이드 4.1</b> 이상 기기에서 설치가 가능합니다. (국내 출시 기준 크레마 사운드, 크레마 카르타 플러스 이상)
+## 지원 앱
 
-<br>
-<div>
-  <img width="300" alt="Play 프로텍트에 의해 차단됨 팝업" src="https://github.com/nerious2/SEM/assets/19905566/f287b01c-f037-4e9f-ad09-155d29e9ff7a">
-  <img width="300" alt="검사을 위해 앱 전송 팝업" src="https://github.com/nerious2/SEM/assets/19905566/ef12ffd7-55cd-4751-8998-fc43198a2645">
-</div>
+카탈로그(`catalog/update.json`)에 등록된 앱입니다. 기기 API에서 설치 불가능한 버전은 자동으로 제외/하위 정렬됩니다.
 
-Google play service를 지원하는 기기 (Onyx, Boyue 등)에서 앱 설치 시, <b>Play 프로텍트에 의해 차단됨, 검사를 위해 앱을 전송할까요?</b> 와 같은 메시지가 나올 수 있습니다.
+리디 · 밀리의서재(일반/E ink) · 교보eBook(일반/EInk) · 교보도서관 · 예스24 eBook · MY YES · 예스24 전자도서관 ·
+알라딘 eBook · 알라딘 전자도서관 · 북큐브 · 네이버 시리즈 · 카카오페이지 · 노벨피아 · 문피아 · 조아라 · Amazon Kindle · Libby
 
-해당 앱이 플레이스토어에 등록되지 않은 앱이기 때문에 나타나는 메시지이며, <b>무시하고 설치</b> 를 눌러 설치를 해주세요.
+## 동작 방식
 
-앱 전송은 <b>전송 혹은 전송하지 않음</b> 둘 중 아무 선택을 하셔도 상관이 없습니다.
+```
+catalog/update.json   ← 저장소가 단일 진실 소스(앱이 GitHub raw에서 로드, ?v= 캐시버스터)
+   ▲ 생성
+scripts/build_catalog.py    패키지별 최신판의 minSdk·splits·versionCode 실측
+scripts/mirror_stage.py     받아둔 APK/XAPK → sha256 계산 + 미러 트리 + 카탈로그 URL 반영
+scripts/export_legacy.py    앱이 읽는 레거시 포맷(update.json)으로 내보내기
+   ▼ 배포
+GitHub Releases (mirror-2026-11)  또는  Cloudflare R2 (scripts/r2_publish.sh)
+```
 
+설치 흐름: 다운로드 → zip 해제 → `*.apk`가 여러 개면 **스플릿 설치**(base + config.\*), 하나면 일반 설치.
+자세한 설계·실측 기록은 [`docs/PLAN.md`](docs/PLAN.md) · [`docs/COMPAT.md`](docs/COMPAT.md) · [`docs/REVIEW.md`](docs/REVIEW.md) · [`docs/MIRROR.md`](docs/MIRROR.md).
 
+## 빌드
 
-## 지원하는 뷰어 앱
-2023년 7월 11일 기준, 모두의 이북을 통해 아래의 이북 뷰어 앱을 설치할 수 있습니다.
+```bash
+# 툴체인: JDK 11 + Android SDK(compileSdk 29) + Node 18
+source scripts/env.sh          # JAVA_HOME/ANDROID_HOME/NODE_OPTIONS 설정
+npm install --legacy-peer-deps
+cd android && ./gradlew assembleRelease
+# → android/app/build/outputs/apk/release/app-<abi>-release.apk
+```
 
-(지원하는 이북 뷰어 앱은 추가/변경될 수 있습니다.)
+빌드 함정(이미 스크립트로 처리됨):
+- `jcenter` 폐쇄로 4개 라이브러리의 `buildscript`가 깨짐 → `scripts/postinstall_fix.js`가 정리(postinstall에 연결)
+- metro의 md4 해시 + OpenSSL 3 → `NODE_OPTIONS=--openssl-legacy-provider`
+- `sdkmanager`는 JDK 17, Gradle 빌드는 JDK 11 필요
 
-- 교보 eBook
-- 교보 eBook EInk
-- 교보도서관
-- 밀리의서재
-- 밀리의서재 EInk
-- 북큐브
-- 북큐브 전자도서관
-- 알라딘 eBook
-- 알라딘 전자도서관
-- 알라딘 전자도서관 (구독형)
-- 부커스
-- 예스24 eBook
-- MY YES (예스24 eBook Eink 버전)
-- 예스24 도서관
-- 크레마 전자도서관 (예스24 도서관 Eink 버전)
-- 예스24 전자도서관 리뉴얼
-- 예스24 전자도서관 리뉴얼 (EInk)
-- 원스토리 완전판
-- 네이버 시리즈 완전판
-- 카카오페이지 (일반판 및 완전판)
-- 웹소설 노벨피아
-- 웹소설 문피아
-- 웹소설 조아라
-- 웹소설 톡소다
-- 픽코마 ピッコマ
-- 리디북스 (Eink 구버전 및 완전판)
-- 아마존 킨들
-- Libby
-- Scribd
+## 라이선스 · 고지
 
-## 스크린샷
-<div>
-  <img width="300" src="https://github.com/nerious2/SEM/assets/19905566/049df8c3-fc96-4b43-9208-c1ac455f241f">
-  <img width="300" src="https://github.com/nerious2/SEM/assets/19905566/36bf7306-262e-468d-8790-a6693d2b03b2">
-</div>
-<div>
-  <img width="300" src="https://github.com/nerious2/SEM/assets/19905566/914a8cbc-e4aa-48fc-8b6f-df2267b0c1ec">
-  <img width="300" src="https://github.com/nerious2/SEM/assets/19905566/e9a7ef7f-ff4d-4942-abc3-fd8c4d48f32c">
-</div>
-
-## 빌드 가이드
-작성 중입니다. 빠른 시일 내에 공개 예정입니다.
-
-## 오류 제보, 문의사항 안내
-[카카오톡 오픈채팅 문의](https://open.kakao.com/o/sS5IGSff)
-
-카카오톡 오픈채팅을 통해 앱 사용 중 발생하는 오류 및 문의, 개선사항을 전달해주세요.
-
-<b>모두의 이북 앱 이외의 질문(서점사 앱 이용방법, 이북리더기 관련 등)에 대해서는 답변하지 않습니다.</b>
-
-오류 제보의 경우 사용 중인 기기, 오류가 발생하는 과정 및 재현 방법, 오류가 발생한 사진을 첨부해 주시면 개선에 큰 도움이 됩니다.
-
-
-
-## 개발자에게 커피 한 잔 사주기
-
-[토스로 커피 사주기](https://toss.me/nerious2/1900)
-
-링크를 통해 개발자에게 1900원을 후원하실 수 있습니다. <b>대가를 바라는 후원은 받지 않으니 양해 부탁드립니다.</b>
-
-모두의 이북을 이용하시는 모든 분께 감사의 인사 올립니다.
+- 코드: **MIT** (원본 [nerious2/SEM](https://github.com/nerious2/SEM) © nerious2, 포크 수정 © [oulico](https://github.com/oulico))
+- 각 이북 앱 APK의 저작권은 **각 벤더**에 있습니다. 이 저장소의 미러는 사용자가 자신의 기기에서 쓰기 위한 보관본이며,
+  배포 권리는 원 권리자에게 있습니다. 문제가 있으면 이슈로 알려주시면 즉시 내리겠습니다.
+- 원본 프로젝트의 후원/문의 링크는 [원본 저장소](https://github.com/nerious2/SEM)를 참고하세요.
