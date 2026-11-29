@@ -4,11 +4,11 @@
 
 ## P0 — 이대로면 목표 달성 불가 (Blockers)
 
-1. **스플릿 APK 설치 불가** — `react-native-apk-installer-n`은 `ACTION_VIEW`로 단일 APK만 설치(`RNApkInstallerNModule.java:31`). 현재 주요 이북 앱(리디·밀리·교보·예스24·알라딘)은 모두 XAPK/AAB 스플릿 배포 → 카탈로그만 최신화해도 설치 단계에서 실패.
+1. ~~**스플릿 APK 설치 불가**~~ → **해결(2026-11-29)**: `SplitInstallerModule` 추가, 노바2에서 알라딘 eBook 스플릿 설치 검증 — `react-native-apk-installer-n`은 `ACTION_VIEW`로 단일 APK만 설치(`RNApkInstallerNModule.java:31`). 현재 주요 이북 앱(리디·밀리·교보·예스24·알라딘)은 모두 XAPK/AAB 스플릿 배포 → 카탈로그만 최신화해도 설치 단계에서 실패.
    해결: `PackageInstaller` 세션(`SessionParams.MODE_FULL_INSTALL`) + `writeSplits`로 base+config 동시 설치. 동시에 XAPK(zip) 해제·검증 로직 필요.
-2. **카탈로그가 원격 단일 URL, 서명·해시 검증 없음** — `src/MainScreen.js:868` `https://git.senia.kr/update.json`. 이 JSON이 APK URL을 지배하므로 서버 탈취 시 임의 APK 배포 경로가 된다. APK `sha256` 검증도 없음.
+2. **(부분해결) 카탈로그 URL 중앙화 완료, 서명·해시검증 미구현** — `src/MainScreen.js:868` `https://git.senia.kr/update.json`. 이 JSON이 APK URL을 지배하므로 서버 탈취 시 임의 APK 배포 경로가 된다. APK `sha256` 검증도 없음.
    해결: 카탈로그 Ed25519 서명 + 각 variant `sha256` 필수화(설치 직전 검증).
-3. **평문 HTTP + TLS 검증 우회** — manifest `usesCleartextTraffic="true"`, 카탈로그 APK URL이 `http://`, 그리고 `RNFetchBlob.config({trusty:true})`(자체 업데이트 다운로드, `MainScreen.js:562`)로 인증서 검증을 끈다. MITM으로 악성 APK 주입 가능.
+3. **(미해결) 평문 HTTP + TLS 검증 우회** — manifest `usesCleartextTraffic="true"`, 카탈로그 APK URL이 `http://`, 그리고 `RNFetchBlob.config({trusty:true})`(자체 업데이트 다운로드, `MainScreen.js:562`)로 인증서 검증을 끈다. MITM으로 악성 APK 주입 가능.
    해결: HTTPS 전용, `trusty` 제거, 서명 검증으로 최종 방어.
 
 ## P1 — 정확성/유지보수

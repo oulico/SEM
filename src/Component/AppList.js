@@ -24,6 +24,7 @@ import DeviceInfo from 'react-native-device-info';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import RNFetchBlob from "rn-fetch-blob";
 import RNApkInstallerN from 'react-native-apk-installer-n';
+import {installDownloadedPackage} from '../Install';
 
 import {
     Menu,
@@ -704,11 +705,14 @@ function AppListItem({item, index, scrollEnable}) {
                         }
                     });
 
-                    RNApkInstallerN.install(downloadfilePath);
-                    // RNFetchBlob.android.actionViewIntent(
-                    //     res.path(),
-                    //     "application/vnd.android.package-archive"
-                    // );
+                    // [sem-next] APK 단일 / XAPK 스플릿 자동 판별 설치
+                    installDownloadedPackage(downloadfilePath)
+                        .then(r => console.log('[install] done', r))
+                        .catch(e => {
+                            console.log('[install] failed', e);
+                            ToastAndroid.show('설치를 시작하지 못했습니다: ' + (e?.message || e), ToastAndroid.LONG);
+                            setActionButtonText(latestActionButtonText);
+                        });
 
                 } else {
                     globalContextDispatch({

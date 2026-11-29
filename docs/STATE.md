@@ -67,3 +67,25 @@ adb -s ce031713a39650d10c install -r app-arm64-v8a-release.apk
 - [x] API 28 실기기(S8) 검증: 교보eBook 3.9.14 설치·실행 성공 / 리디 26.11.4는 INSTALL_FAILED_OLDER_SDK
 - [x] 코드리뷰 `docs/REVIEW.md` — 블로커 3건(스플릿 설치 불가·카탈로그 무서명·TLS 검증 우회)
 - [x] **Nova 2 실물 검증 완료** (SEM 실행·카탈로그 로드·최신 교보eBook 설치/실행 성공, 리디 최신은 불가 확인) (adb 연결된 기기는 Galaxy S8뿐). 연결되면: 설치→목록 렌더→앱 설치 플로우→E-ink 잔상 확인
+
+## 2026-11-29 세션 3 — P1 착수(스플릿 설치 + 카탈로그 파이프라인)
+
+완료:
+- [x] **스플릿/XAPK 설치**: `SplitInstallerModule.java`(PackageInstaller 세션) + `src/Install.js`(zip 해제 → base+splits 판별) + AppList 연결
+- [x] **카탈로그 URL 중앙화**: `src/Config.js` (하드코딩 제거, GitHub raw + 구서버 폴백)
+- [x] **카탈로그 수집기** `scripts/build_catalog.py`: 패키지별 최신판 minSdk/splits/versionCode 실측 → apps.json v2
+- [x] **미러 파이프라인**: `scripts/mirror_stage.py`(해시+경로 정리) → `scripts/r2_publish.sh`(Cloudflare R2)
+- [x] **legacy export** `scripts/export_legacy.py`: v2 → 앱이 읽는 update.json 뷰
+- [x] 기기에서 실제 APK 추출 미러링: 교보eBook EInk 1.1.2, 밀리의서재 E ink 2.1.0.0 (apkpure에 없는 E-ink 빌드)
+
+**실기기 E2E 검증(노바2)**: 앱 내 다운로드 → XAPK 해제 → 스플릿 설치 → **알라딘 eBook 2026.6.11 설치 성공**(minSdk 26, adb 아님, 앱이 직접 설치).
+
+발견(문서화):
+- 카탈로그 각 앱의 `update_history` URL이 비었거나 죽으면 **새로고침 전체가 실패**한다(무음). → export_legacy가 항상 유효 URL을 생성.
+- Android 9는 앱별 "알 수 없는 앱 설치" 허용 필요: `appops set <pkg> REQUEST_INSTALL_PACKAGES allow` 로 자동화 가능(사용자 1회 탭).
+- Boox는 화면 꺼지면 Wi-Fi가 꺼진다(카탈로그 로드 실패 원인) → `wifi_sleep_policy=2`, `stay_on_while_plugged_in=3`로 완화.
+
+남은 것:
+- [ ] Cloudflare R2 자격증명 입력 후 실제 업로드(`keys/cloudflare.env`)
+- [ ] 리디 26.2.1 확보(공식 CDN은 최신판만, apkpure 최신판은 minSdk 32)
+- [ ] 카탈로그 서명 + APK sha256 검증

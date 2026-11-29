@@ -1,1098 +1,421 @@
 {
  "schema_version": 2,
- "generated_at": "2026-11-28T23:28:53+00:00",
- "generator": "scripts/migrate_catalog.py",
+ "generated_at": "2026-11-29T12:33:25+00:00",
+ "generator": "scripts/build_catalog.py",
  "apps": [
-  {
-   "package": "com.amazon.kindle",
-   "label": "Amazon Kindle",
-   "icon_url": "https://git.senia.kr/app/com.amazon.kindle/ic_launcher.png",
-   "official_download": null,
-   "legacy": {
-    "update_history_url": "https://git.senia.kr/app/com.amazon.kindle/update_history.json",
-    "is_update_target": true,
-    "is_patched": false
-   },
-   "variants": [
-    {
-     "version": "8.81.1.0(1.3.290180.0)",
-     "version_code": 1285544010,
-     "min_sdk": 28,
-     "target_sdk": null,
-     "abis": [],
-     "url": "http://repo.senia.kr/sem/app/com.amazon.kindle/files/8.81.1.0(1.3.290180.0).apk",
-     "size": 100918871,
-     "sha256": null,
-     "release_date": "2023-06-15",
-     "source": {
-      "type": "mirror",
-      "name": "repo.senia.kr (legacy)"
-     },
-     "verified": false,
-     "status": "dead",
-     "last_check": "2026-11-29"
-    }
-   ],
-   "patches": [],
-   "notes": "legacy import — URL 사망, 최신 버전 재수집 필요"
-  },
-  {
-   "package": "com.inn.ipaprikab2b",
-   "label": "INTERPARK 전자도서관 (인터파크)",
-   "icon_url": "https://git.senia.kr/app/com.inn.ipaprikab2b/ic_launcher.png",
-   "official_download": null,
-   "legacy": {
-    "update_history_url": "https://git.senia.kr/app/com.inn.ipaprikab2b/update_history.json",
-    "is_update_target": true,
-    "is_patched": false
-   },
-   "variants": [
-    {
-     "version": "5.1.1",
-     "version_code": 91,
-     "min_sdk": 19,
-     "target_sdk": null,
-     "abis": [],
-     "url": "http://repo.senia.kr/sem/app/com.inn.ipaprikab2b/files/5.1.1.apk",
-     "size": 47681824,
-     "sha256": null,
-     "release_date": "2022-10-07",
-     "source": {
-      "type": "mirror",
-      "name": "repo.senia.kr (legacy)"
-     },
-     "verified": false,
-     "status": "dead",
-     "last_check": "2026-11-29"
-    }
-   ],
-   "patches": [],
-   "notes": "legacy import — URL 사망, 최신 버전 재수집 필요"
-  },
-  {
-   "package": "com.overdrive.mobile.android.libby",
-   "label": "Libby, by OverDrive",
-   "icon_url": "https://git.senia.kr/app/com.overdrive.mobile.android.libby/ic_launcher.png",
-   "official_download": null,
-   "legacy": {
-    "update_history_url": "https://git.senia.kr/app/com.overdrive.mobile.android.libby/update_history.json",
-    "is_update_target": true,
-    "is_patched": false
-   },
-   "variants": [
-    {
-     "version": "6.0.1",
-     "version_code": 601000,
-     "min_sdk": 21,
-     "target_sdk": null,
-     "abis": [],
-     "url": "http://repo.senia.kr/sem/app/com.overdrive.mobile.android.libby/files/6.0.1.apk",
-     "size": 3168233,
-     "sha256": null,
-     "release_date": "2023-04-27",
-     "source": {
-      "type": "mirror",
-      "name": "repo.senia.kr (legacy)"
-     },
-     "verified": false,
-     "status": "dead",
-     "last_check": "2026-11-29"
-    }
-   ],
-   "patches": [],
-   "notes": "legacy import — URL 사망, 최신 버전 재수집 필요"
-  },
-  {
-   "package": "com.yes24.ebook.einkstore",
-   "label": "MY YES",
-   "icon_url": "https://git.senia.kr/app/com.yes24.ebook.einkstore/ic_launcher.png",
-   "official_download": null,
-   "legacy": {
-    "update_history_url": "https://git.senia.kr/app/com.yes24.ebook.einkstore/update_history.json",
-    "is_update_target": true,
-    "is_patched": true
-   },
-   "variants": [
-    {
-     "version": "1.5.52",
-     "version_code": 136,
-     "min_sdk": 15,
-     "target_sdk": null,
-     "abis": [],
-     "url": "http://repo.senia.kr/sem/app/com.yes24.ebook.einkstore/files/1.5.52.apk",
-     "size": 40509821,
-     "sha256": null,
-     "release_date": "2023-04-03",
-     "source": {
-      "type": "mirror",
-      "name": "repo.senia.kr (legacy)"
-     },
-     "verified": false,
-     "status": "dead",
-     "last_check": "2026-11-29"
-    }
-   ],
-   "patches": [
-    {
-     "version": "1.5.50_patch_v1",
-     "url": "http://repo.senia.kr/sem/app/com.yes24.ebook.einkstore/files/patch/1.5.50_patch_v1.apk",
-     "size": 40839471,
-     "status": "unknown"
-    }
-   ],
-   "notes": "legacy import — URL 사망, 최신 버전 재수집 필요"
-  },
-  {
-   "package": "com.scribd.app.reader0",
-   "label": "Scribd",
-   "icon_url": "https://git.senia.kr/app/com.scribd.app.reader0/ic_launcher.png",
-   "official_download": null,
-   "legacy": {
-    "update_history_url": "https://git.senia.kr/app/com.scribd.app.reader0/update_history.json",
-    "is_update_target": true,
-    "is_patched": false
-   },
-   "variants": [
-    {
-     "version": "13.13.1",
-     "version_code": 662,
-     "min_sdk": 21,
-     "target_sdk": null,
-     "abis": [],
-     "url": "http://repo.senia.kr/sem/app/com.scribd.app.reader0/files/13.13.1.apk",
-     "size": 105419934,
-     "sha256": null,
-     "release_date": "2023-06-29",
-     "source": {
-      "type": "mirror",
-      "name": "repo.senia.kr (legacy)"
-     },
-     "verified": false,
-     "status": "dead",
-     "last_check": "2026-11-29"
-    }
-   ],
-   "patches": [],
-   "notes": "legacy import — URL 사망, 최신 버전 재수집 필요"
-  },
-  {
-   "package": "com.kyobo.ebook.common.b2c",
-   "label": "교보eBook",
-   "icon_url": "https://git.senia.kr/app/com.kyobo.ebook.common.b2c/ic_launcher.png",
-   "official_download": null,
-   "legacy": {
-    "update_history_url": "https://git.senia.kr/app/com.kyobo.ebook.common.b2c/update_history.json",
-    "is_update_target": true,
-    "is_patched": true
-   },
-   "variants": [
-    {
-     "version": "3.5.15",
-     "version_code": 3118,
-     "min_sdk": 21,
-     "target_sdk": null,
-     "abis": [],
-     "url": "http://repo.senia.kr/sem/app/com.kyobo.ebook.common.b2c/files/3.5.15.apk",
-     "size": 79722671,
-     "sha256": null,
-     "release_date": "2023-08-21",
-     "source": {
-      "type": "mirror",
-      "name": "repo.senia.kr (legacy)"
-     },
-     "verified": false,
-     "status": "dead",
-     "last_check": "2026-11-29"
-    }
-   ],
-   "patches": [
-    {
-     "version": "3.5.10_patch_v1",
-     "url": "http://repo.senia.kr/sem/app/com.kyobo.ebook.common.b2c/files/patch/3.5.10_patch_v1.apk",
-     "size": 79762948,
-     "status": "unknown"
-    }
-   ],
-   "notes": "legacy import — URL 사망, 최신 버전 재수집 필요"
-  },
-  {
-   "package": "com.kyobo.ebook.eink",
-   "label": "교보eBook EInk",
-   "icon_url": "https://git.senia.kr/app/com.kyobo.ebook.eink/ic_launcher.png",
-   "official_download": null,
-   "legacy": {
-    "update_history_url": "https://git.senia.kr/app/com.kyobo.ebook.eink/update_history.json",
-    "is_update_target": true,
-    "is_patched": true
-   },
-   "variants": [
-    {
-     "version": "1.1.3",
-     "version_code": 13,
-     "min_sdk": 21,
-     "target_sdk": null,
-     "abis": [],
-     "url": "http://repo.senia.kr/sem/app/com.kyobo.ebook.eink/files/1.1.3.apk",
-     "size": 79303362,
-     "sha256": null,
-     "release_date": "2023-01-26",
-     "source": {
-      "type": "mirror",
-      "name": "repo.senia.kr (legacy)"
-     },
-     "verified": false,
-     "status": "dead",
-     "last_check": "2026-11-29"
-    }
-   ],
-   "patches": [
-    {
-     "version": "1.1.3_patch_v1",
-     "url": "http://repo.senia.kr/sem/app/com.kyobo.ebook.eink/files/patch/1.1.3_patch_v1.apk",
-     "size": 79457208,
-     "status": "unknown"
-    }
-   ],
-   "notes": "legacy import — URL 사망, 최신 버전 재수집 필요"
-  },
-  {
-   "package": "kr.co.kyobobook.KEL",
-   "label": "교보도서관",
-   "icon_url": "https://git.senia.kr/app/kr.co.kyobobook.KEL/ic_launcher.png",
-   "official_download": null,
-   "legacy": {
-    "update_history_url": "https://git.senia.kr/app/kr.co.kyobobook.KEL/update_history.json",
-    "is_update_target": true,
-    "is_patched": true
-   },
-   "variants": [
-    {
-     "version": "1.2.0",
-     "version_code": 27,
-     "min_sdk": 19,
-     "target_sdk": null,
-     "abis": [],
-     "url": "http://repo.senia.kr/sem/app/kr.co.kyobobook.KEL/files/1.2.0.apk",
-     "size": 42917536,
-     "sha256": null,
-     "release_date": "2022-06-27",
-     "source": {
-      "type": "mirror",
-      "name": "repo.senia.kr (legacy)"
-     },
-     "verified": false,
-     "status": "dead",
-     "last_check": "2026-11-29"
-    }
-   ],
-   "patches": [
-    {
-     "version": "1.2.0_patch_v1",
-     "url": "http://repo.senia.kr/sem/app/kr.co.kyobobook.KEL/files/patch/1.2.0_patch_v1.apk",
-     "size": 71265975,
-     "status": "unknown"
-    }
-   ],
-   "notes": "legacy import — URL 사망, 최신 버전 재수집 필요"
-  },
-  {
-   "package": "com.nhn.android.nbooks.full",
-   "label": "네이버 시리즈 완전판",
-   "icon_url": "https://git.senia.kr/app/com.nhn.android.nbooks.full/ic_launcher.png",
-   "official_download": null,
-   "legacy": {
-    "update_history_url": "https://git.senia.kr/app/com.nhn.android.nbooks.full/update_history.json",
-    "is_update_target": true,
-    "is_patched": false
-   },
-   "variants": [
-    {
-     "version": "3.38.1",
-     "version_code": 3380109,
-     "min_sdk": 23,
-     "target_sdk": null,
-     "abis": [],
-     "url": "http://repo.senia.kr/sem/app/com.nhn.android.nbooks.full/files/3.38.1.apk",
-     "size": 65694779,
-     "sha256": null,
-     "release_date": "2024-01-12",
-     "source": {
-      "type": "mirror",
-      "name": "repo.senia.kr (legacy)"
-     },
-     "verified": false,
-     "status": "dead",
-     "last_check": "2026-11-29"
-    }
-   ],
-   "patches": [],
-   "notes": "legacy import — URL 사망, 최신 버전 재수집 필요"
-  },
   {
    "package": "com.initialcoms.ridi",
    "label": "리디",
-   "icon_url": "https://git.senia.kr/app/com.initialcoms.ridi/ic_launcher.png",
-   "official_download": null,
-   "legacy": {
-    "update_history_url": "https://git.senia.kr/app/com.initialcoms.ridi/update_history.json",
-    "is_update_target": true,
-    "is_patched": false
-   },
    "variants": [
     {
-     "version": "24.1.2",
-     "version_code": 2024001114,
-     "min_sdk": 24,
-     "target_sdk": null,
-     "abis": [],
-     "url": "http://repo.senia.kr/sem/app/com.initialcoms.ridi/files/RIDI-24.1.2-PlayStore-ARMv7aOnly.apk",
-     "size": 65793698,
+     "version": "26.11.4",
+     "version_code": "2026001669",
+     "min_sdk": 32,
+     "target_sdk": "36",
+     "splits": [
+      "config.arm64_v8a",
+      "config.en",
+      "config.mdpi"
+     ],
+     "format": "xapk",
+     "url": "https://d.apkpure.com/b/XAPK/com.initialcoms.ridi?version=latest",
+     "size": 152015144,
      "sha256": null,
-     "release_date": "2024-01-24",
+     "status": "remote",
      "source": {
       "type": "mirror",
-      "name": "repo.senia.kr (legacy)"
+      "name": "apkpure"
      },
-     "verified": false,
-     "status": "dead",
      "last_check": "2026-11-29"
     }
    ],
-   "patches": [],
-   "notes": "legacy import — URL 사망, 최신 버전 재수집 필요"
-  },
-  {
-   "package": "com.ridi.books.onestore",
-   "label": "리디 완전판",
-   "icon_url": "https://git.senia.kr/app/com.ridi.books.onestore/ic_launcher.png",
-   "official_download": null,
-   "legacy": {
-    "update_history_url": "https://git.senia.kr/app/com.ridi.books.onestore/update_history.json",
-    "is_update_target": true,
-    "is_patched": false
-   },
-   "variants": [
-    {
-     "version": "24.1.2",
-     "version_code": 2024100184,
-     "min_sdk": 24,
-     "target_sdk": null,
-     "abis": [],
-     "url": "http://repo.senia.kr/sem/app/com.ridi.books.onestore/files/RIDI-24.1.2-OneStore-ARMv7aOnly.apk",
-     "size": 65814303,
-     "sha256": null,
-     "release_date": "2024-01-24",
-     "source": {
-      "type": "mirror",
-      "name": "repo.senia.kr (legacy)"
-     },
-     "verified": false,
-     "status": "dead",
-     "last_check": "2026-11-29"
-    }
-   ],
-   "patches": [],
-   "notes": "legacy import — URL 사망, 최신 버전 재수집 필요"
+   "patches": []
   },
   {
    "package": "kr.co.millie.millieshelf",
    "label": "밀리의 서재",
-   "icon_url": "https://git.senia.kr/app/kr.co.millie.millieshelf/ic_launcher.png",
-   "official_download": null,
-   "legacy": {
-    "update_history_url": "https://git.senia.kr/app/kr.co.millie.millieshelf/update_history.json",
-    "is_update_target": true,
-    "is_patched": false
-   },
    "variants": [
     {
-     "version": "5.12.0.0",
-     "version_code": 5940,
-     "min_sdk": 23,
-     "target_sdk": null,
-     "abis": [],
-     "url": "http://repo.senia.kr/sem/app/kr.co.millie.millieshelf/files/5.10.0.0.apk",
-     "size": 256194568,
+     "version": "5.47.3.0",
+     "version_code": "6431",
+     "min_sdk": 29,
+     "target_sdk": "36",
+     "splits": [
+      "config.arm64_v8a",
+      "config.en",
+      "config.mdpi"
+     ],
+     "format": "xapk",
+     "url": "https://d.apkpure.com/b/XAPK/kr.co.millie.millieshelf?version=latest",
+     "size": 338639127,
      "sha256": null,
-     "release_date": "2023-09-15",
+     "status": "remote",
      "source": {
       "type": "mirror",
-      "name": "repo.senia.kr (legacy)"
+      "name": "apkpure"
      },
-     "verified": false,
-     "status": "dead",
      "last_check": "2026-11-29"
     }
    ],
-   "patches": [],
-   "notes": "legacy import — URL 사망, 최신 버전 재수집 필요"
+   "patches": []
   },
   {
    "package": "kr.co.millie.eink",
    "label": "밀리의 서재 E ink",
-   "icon_url": "https://git.senia.kr/app/kr.co.millie.eink/ic_launcher.png",
-   "official_download": null,
-   "legacy": {
-    "update_history_url": "https://git.senia.kr/app/kr.co.millie.eink/update_history.json",
-    "is_update_target": true,
-    "is_patched": false
-   },
-   "variants": [
-    {
-     "version": "2.1.0.0",
-     "version_code": 210,
-     "min_sdk": 19,
-     "target_sdk": null,
-     "abis": [],
-     "url": "http://repo.senia.kr/sem/app/kr.co.millie.eink/files/2.1.0.0.apk",
-     "size": 56512611,
-     "sha256": null,
-     "release_date": "2023-08-23",
-     "source": {
-      "type": "mirror",
-      "name": "repo.senia.kr (legacy)"
-     },
-     "verified": false,
-     "status": "dead",
-     "last_check": "2026-11-29"
-    }
-   ],
-   "patches": [],
-   "notes": "legacy import — URL 사망, 최신 버전 재수집 필요"
+   "variants": [],
+   "notes": "조회 실패"
   },
   {
-   "package": "com.bookers.ebook",
-   "label": "부커스",
-   "icon_url": "https://git.senia.kr/app/com.bookers.ebook/ic_launcher.png",
-   "official_download": null,
-   "legacy": {
-    "update_history_url": "https://git.senia.kr/app/com.bookers.ebook/update_history.json",
-    "is_update_target": true,
-    "is_patched": false
-   },
+   "package": "com.kyobo.ebook.common.b2c",
+   "label": "교보eBook",
    "variants": [
     {
-     "version": "1.0.23",
-     "version_code": 79,
-     "min_sdk": 21,
-     "target_sdk": null,
-     "abis": [],
-     "url": "http://repo.senia.kr/sem/app/com.bookers.ebook/files/1.0.23.apk",
-     "size": 98620547,
+     "version": "3.9.14",
+     "version_code": "3184",
+     "min_sdk": 24,
+     "target_sdk": "36",
+     "splits": [
+      "config.xxhdpi",
+      "config.arm64_v8a",
+      "config.en"
+     ],
+     "format": "xapk",
+     "url": "https://d.apkpure.com/b/XAPK/com.kyobo.ebook.common.b2c?version=latest",
+     "size": 125903377,
      "sha256": null,
-     "release_date": "2023-05-11",
+     "status": "remote",
      "source": {
       "type": "mirror",
-      "name": "repo.senia.kr (legacy)"
+      "name": "apkpure"
      },
-     "verified": false,
-     "status": "dead",
      "last_check": "2026-11-29"
     }
    ],
-   "patches": [],
-   "notes": "legacy import — URL 사망, 최신 버전 재수집 필요"
+   "patches": []
   },
   {
-   "package": "com.bookcube.bookplayer",
-   "label": "북큐브",
-   "icon_url": "https://git.senia.kr/app/com.bookcube.bookplayer/ic_launcher.png",
-   "official_download": null,
-   "legacy": {
-    "update_history_url": "https://git.senia.kr/app/com.bookcube.bookplayer/update_history.json",
-    "is_update_target": true,
-    "is_patched": false
-   },
-   "variants": [
-    {
-     "version": "3.0.03",
-     "version_code": 164,
-     "min_sdk": 21,
-     "target_sdk": null,
-     "abis": [],
-     "url": "http://repo.senia.kr/sem/app/com.bookcube.bookplayer/files/3.0.03.apk",
-     "size": 71818222,
-     "sha256": null,
-     "release_date": "2023-08-07",
-     "source": {
-      "type": "mirror",
-      "name": "repo.senia.kr (legacy)"
-     },
-     "verified": false,
-     "status": "dead",
-     "last_check": "2026-11-29"
-    }
-   ],
-   "patches": [],
-   "notes": "legacy import — URL 사망, 최신 버전 재수집 필요"
-  },
-  {
-   "package": "com.bookcube.digitallibrary",
-   "label": "북큐브 전자도서관",
-   "icon_url": "https://git.senia.kr/app/com.bookcube.digitallibrary/ic_launcher.png",
-   "official_download": null,
-   "legacy": {
-    "update_history_url": "https://git.senia.kr/app/com.bookcube.digitallibrary/update_history.json",
-    "is_update_target": true,
-    "is_patched": false
-   },
-   "variants": [
-    {
-     "version": "2.2.44",
-     "version_code": 48,
-     "min_sdk": 21,
-     "target_sdk": null,
-     "abis": [],
-     "url": "http://repo.senia.kr/sem/app/com.bookcube.digitallibrary/files/2.2.44.apk",
-     "size": 71586490,
-     "sha256": null,
-     "release_date": "2023-06-29",
-     "source": {
-      "type": "mirror",
-      "name": "repo.senia.kr (legacy)"
-     },
-     "verified": false,
-     "status": "dead",
-     "last_check": "2026-11-29"
-    }
-   ],
-   "patches": [],
-   "notes": "legacy import — URL 사망, 최신 버전 재수집 필요"
-  },
-  {
-   "package": "kr.co.aladin.ebook",
-   "label": "알라딘 eBook",
-   "icon_url": "https://git.senia.kr/app/kr.co.aladin.ebook/ic_launcher.png",
-   "official_download": null,
-   "legacy": {
-    "update_history_url": "https://git.senia.kr/app/kr.co.aladin.ebook/update_history.json",
-    "is_update_target": true,
-    "is_patched": false
-   },
-   "variants": [
-    {
-     "version": "5.1.9",
-     "version_code": 333,
-     "min_sdk": 16,
-     "target_sdk": null,
-     "abis": [],
-     "url": "http://repo.senia.kr/sem/app/kr.co.aladin.ebook/files/5.1.9.apk",
-     "size": 60079049,
-     "sha256": null,
-     "release_date": "2023-07-24",
-     "source": {
-      "type": "mirror",
-      "name": "repo.senia.kr (legacy)"
-     },
-     "verified": false,
-     "status": "dead",
-     "last_check": "2026-11-29"
-    }
-   ],
-   "patches": [],
-   "notes": "legacy import — URL 사망, 최신 버전 재수집 필요"
-  },
-  {
-   "package": "kr.co.aladin.elibrary",
-   "label": "알라딘 전자도서관",
-   "icon_url": "https://git.senia.kr/app/kr.co.aladin.elibrary/ic_launcher.png",
-   "official_download": null,
-   "legacy": {
-    "update_history_url": "https://git.senia.kr/app/kr.co.aladin.elibrary/update_history.json",
-    "is_update_target": true,
-    "is_patched": false
-   },
-   "variants": [
-    {
-     "version": "1.4.0",
-     "version_code": 58,
-     "min_sdk": 15,
-     "target_sdk": null,
-     "abis": [],
-     "url": "http://repo.senia.kr/sem/app/kr.co.aladin.elibrary/files/1.4.0.apk",
-     "size": 53459027,
-     "sha256": null,
-     "release_date": "2023-05-31",
-     "source": {
-      "type": "mirror",
-      "name": "repo.senia.kr (legacy)"
-     },
-     "verified": false,
-     "status": "dead",
-     "last_check": "2026-11-29"
-    }
-   ],
-   "patches": [],
-   "notes": "legacy import — URL 사망, 최신 버전 재수집 필요"
-  },
-  {
-   "package": "com.bookers.aladin",
-   "label": "알라딘 전자도서관(구독형)",
-   "icon_url": "https://git.senia.kr/app/com.bookers.aladin/ic_launcher.png",
-   "official_download": null,
-   "legacy": {
-    "update_history_url": "https://git.senia.kr/app/com.bookers.aladin/update_history.json",
-    "is_update_target": true,
-    "is_patched": false
-   },
-   "variants": [
-    {
-     "version": "1.0.11",
-     "version_code": 25,
-     "min_sdk": 21,
-     "target_sdk": null,
-     "abis": [],
-     "url": "http://repo.senia.kr/sem/app/com.bookers.aladin/files/1.0.11.apk",
-     "size": 98072083,
-     "sha256": null,
-     "release_date": "2023-05-11",
-     "source": {
-      "type": "mirror",
-      "name": "repo.senia.kr (legacy)"
-     },
-     "verified": false,
-     "status": "dead",
-     "last_check": "2026-11-29"
-    }
-   ],
-   "patches": [],
-   "notes": "legacy import — URL 사망, 최신 버전 재수집 필요"
+   "package": "com.kyobo.ebook.eink",
+   "label": "교보eBook EInk",
+   "variants": [],
+   "notes": "조회 실패"
   },
   {
    "package": "com.yes24.ebook.fourth",
    "label": "예스24 eBook",
-   "icon_url": "https://git.senia.kr/app/com.yes24.ebook.fourth/ic_launcher.png",
-   "official_download": null,
-   "legacy": {
-    "update_history_url": "https://git.senia.kr/app/com.yes24.ebook.fourth/update_history.json",
-    "is_update_target": true,
-    "is_patched": false
-   },
    "variants": [
     {
-     "version": "3.1.48",
-     "version_code": 231,
-     "min_sdk": 19,
-     "target_sdk": null,
-     "abis": [],
-     "url": "http://repo.senia.kr/sem/app/com.yes24.ebook.fourth/files/3.1.48.apk",
-     "size": 76168248,
+     "version": "3.4.47",
+     "version_code": "324",
+     "min_sdk": 26,
+     "target_sdk": "36",
+     "splits": [
+      "config.ar",
+      "config.arm64_v8a",
+      "config.de",
+      "config.en",
+      "config.es",
+      "config.fr",
+      "config.hi",
+      "config.in",
+      "config.it",
+      "config.ja",
+      "config.ko",
+      "config.my",
+      "config.pt",
+      "config.ru",
+      "config.th",
+      "config.tr",
+      "config.vi",
+      "config.xxhdpi",
+      "config.zh"
+     ],
+     "format": "xapk",
+     "url": "https://d.apkpure.com/b/XAPK/com.yes24.ebook.fourth?version=latest",
+     "size": 185238556,
      "sha256": null,
-     "release_date": "2023-08-15",
+     "status": "remote",
      "source": {
       "type": "mirror",
-      "name": "repo.senia.kr (legacy)"
+      "name": "apkpure"
      },
-     "verified": false,
-     "status": "dead",
      "last_check": "2026-11-29"
     }
    ],
-   "patches": [],
-   "notes": "legacy import — URL 사망, 최신 버전 재수집 필요"
+   "patches": []
   },
   {
-   "package": "com.incube.newepub",
-   "label": "예스24 도서관",
-   "icon_url": "https://git.senia.kr/app/com.incube.newepub/ic_launcher.png",
-   "official_download": null,
-   "legacy": {
-    "update_history_url": "https://git.senia.kr/app/com.incube.newepub/update_history.json",
-    "is_update_target": true,
-    "is_patched": false
-   },
-   "variants": [
-    {
-     "version": "1.2.51",
-     "version_code": 60,
-     "min_sdk": 16,
-     "target_sdk": null,
-     "abis": [],
-     "url": "http://repo.senia.kr/sem/app/com.incube.newepub/files/1.2.51.apk",
-     "size": 62499927,
-     "sha256": null,
-     "release_date": "2022-04-04",
-     "source": {
-      "type": "mirror",
-      "name": "repo.senia.kr (legacy)"
-     },
-     "verified": false,
-     "status": "dead",
-     "last_check": "2026-11-29"
-    }
-   ],
-   "patches": [],
-   "notes": "legacy import — URL 사망, 최신 버전 재수집 필요"
+   "package": "com.yes24.ebook.einkstore",
+   "label": "MY YES (예스24 Eink)",
+   "variants": [],
+   "notes": "조회 실패"
   },
   {
-   "package": "com.yes24.library",
-   "label": "예스24 전자도서관 리뉴얼",
-   "icon_url": "https://git.senia.kr/app/com.yes24.library/ic_launcher.png",
-   "official_download": null,
-   "legacy": {
-    "update_history_url": "https://git.senia.kr/app/com.yes24.library/update_history.json",
-    "is_update_target": true,
-    "is_patched": false
-   },
+   "package": "kr.co.aladin.ebook",
+   "label": "알라딘 eBook",
    "variants": [
     {
-     "version": "1.0.15",
-     "version_code": 18,
-     "min_sdk": 21,
-     "target_sdk": null,
-     "abis": [],
-     "url": "http://repo.senia.kr/sem/app/com.yes24.library/files/1.0.15.apk",
-     "size": 112439313,
+     "version": "2026.6.11",
+     "version_code": "26061100",
+     "min_sdk": 26,
+     "target_sdk": "36",
+     "splits": [
+      "config.armeabi_v7a"
+     ],
+     "format": "xapk",
+     "url": "https://d.apkpure.com/b/XAPK/kr.co.aladin.ebook?version=latest",
+     "size": 112423805,
      "sha256": null,
-     "release_date": "2023-07-20",
+     "status": "remote",
      "source": {
       "type": "mirror",
-      "name": "repo.senia.kr (legacy)"
+      "name": "apkpure"
      },
-     "verified": false,
-     "status": "dead",
      "last_check": "2026-11-29"
     }
    ],
-   "patches": [],
-   "notes": "legacy import — URL 사망, 최신 버전 재수집 필요"
+   "patches": []
   },
   {
-   "package": "com.yes24.library.eink",
-   "label": "예스24 전자도서관 리뉴얼 EInk",
-   "icon_url": "https://git.senia.kr/app/com.yes24.library.eink/ic_launcher.png",
-   "official_download": null,
-   "legacy": {
-    "update_history_url": "https://git.senia.kr/app/com.yes24.library.eink/update_history.json",
-    "is_update_target": true,
-    "is_patched": true
-   },
+   "package": "kr.co.aladin.elibrary",
+   "label": "알라딘 전자도서관",
    "variants": [
     {
-     "version": "1.0.7",
-     "version_code": 10,
-     "min_sdk": 15,
-     "target_sdk": null,
-     "abis": [],
-     "url": "http://repo.senia.kr/sem/app/com.yes24.library.eink/files/1.0.7.apk",
-     "size": 99993129,
+     "version": "2026.3.2",
+     "version_code": "80",
+     "min_sdk": 26,
+     "target_sdk": "36",
+     "splits": [
+      "config.en",
+      "config.my",
+      "config.ar",
+      "config.arm64_v8a",
+      "config.de",
+      "config.es",
+      "config.fr",
+      "config.it",
+      "config.pt",
+      "config.th",
+      "config.vi",
+      "config.ru",
+      "config.zh",
+      "config.hi",
+      "config.in",
+      "config.ja",
+      "config.ko",
+      "config.tr",
+      "config.xxhdpi"
+     ],
+     "format": "xapk",
+     "url": "https://d.apkpure.com/b/XAPK/kr.co.aladin.elibrary?version=latest",
+     "size": 73754672,
      "sha256": null,
-     "release_date": "2023-04-03",
+     "status": "remote",
      "source": {
       "type": "mirror",
-      "name": "repo.senia.kr (legacy)"
+      "name": "apkpure"
      },
-     "verified": false,
-     "status": "dead",
      "last_check": "2026-11-29"
     }
    ],
-   "patches": [
-    {
-     "version": "1.0.4_patch_v1",
-     "url": "http://repo.senia.kr/sem/app/com.yes24.library.eink/files/patch/1.0.4_patch_v1.apk",
-     "size": 100611380,
-     "status": "unknown"
-    }
-   ],
-   "notes": "legacy import — URL 사망, 최신 버전 재수집 필요"
+   "patches": []
   },
   {
-   "package": "com.skt.skaf.OA00050017",
-   "label": "원스토리 완전판",
-   "icon_url": "https://git.senia.kr/app/com.skt.skaf.OA00050017/ic_launcher.png",
-   "official_download": null,
-   "legacy": {
-    "update_history_url": "https://git.senia.kr/app/com.skt.skaf.OA00050017/update_history.json",
-    "is_update_target": true,
-    "is_patched": false
-   },
+   "package": "com.bookcube.bookplayer",
+   "label": "북큐브",
    "variants": [
     {
-     "version": "5.10.1",
-     "version_code": 23051010,
-     "min_sdk": 23,
+     "version": null,
+     "version_code": null,
+     "min_sdk": null,
      "target_sdk": null,
-     "abis": [],
-     "url": "http://repo.senia.kr/sem/app/com.skt.skaf.OA00050017/files/5.10.1.apk",
-     "size": 78835463,
+     "splits": [],
+     "format": "apk",
+     "url": "https://d.apkpure.com/b/XAPK/com.bookcube.bookplayer?version=latest",
+     "size": 133941947,
      "sha256": null,
-     "release_date": "2024-01-23",
+     "status": "remote",
      "source": {
       "type": "mirror",
-      "name": "repo.senia.kr (legacy)"
+      "name": "apkpure"
      },
-     "verified": false,
-     "status": "dead",
      "last_check": "2026-11-29"
     }
    ],
-   "patches": [],
-   "notes": "legacy import — URL 사망, 최신 버전 재수집 필요"
+   "patches": []
   },
   {
-   "package": "com.novelpia.android.me",
-   "label": "웹소설 노벨피아",
-   "icon_url": "https://git.senia.kr/app/com.novelpia.android.me/ic_launcher.png",
-   "official_download": null,
-   "legacy": {
-    "update_history_url": "https://git.senia.kr/app/com.novelpia.android.me/update_history.json",
-    "is_update_target": true,
-    "is_patched": false
-   },
-   "variants": [
-    {
-     "version": "1.27.2023.0713",
-     "version_code": 27,
-     "min_sdk": 15,
-     "target_sdk": null,
-     "abis": [],
-     "url": "http://repo.senia.kr/sem/app/com.novelpia.android.me/files/1.27.2023.0713.apk",
-     "size": 11927543,
-     "sha256": null,
-     "release_date": "2023-07-13",
-     "source": {
-      "type": "mirror",
-      "name": "repo.senia.kr (legacy)"
-     },
-     "verified": false,
-     "status": "dead",
-     "last_check": "2026-11-29"
-    }
-   ],
-   "patches": [],
-   "notes": "legacy import — URL 사망, 최신 버전 재수집 필요"
-  },
-  {
-   "package": "kr.munpia.forandroid",
-   "label": "웹소설 문피아",
-   "icon_url": "https://git.senia.kr/app/kr.munpia.forandroid/ic_launcher.png",
-   "official_download": null,
-   "legacy": {
-    "update_history_url": "https://git.senia.kr/app/kr.munpia.forandroid/update_history.json",
-    "is_update_target": true,
-    "is_patched": false
-   },
-   "variants": [
-    {
-     "version": "3.16.26",
-     "version_code": 198,
-     "min_sdk": 21,
-     "target_sdk": null,
-     "abis": [],
-     "url": "http://repo.senia.kr/sem/app/kr.munpia.forandroid/files/3.16.26.apk",
-     "size": 35625372,
-     "sha256": null,
-     "release_date": "2023-08-21",
-     "source": {
-      "type": "mirror",
-      "name": "repo.senia.kr (legacy)"
-     },
-     "verified": false,
-     "status": "dead",
-     "last_check": "2026-11-29"
-    }
-   ],
-   "patches": [],
-   "notes": "legacy import — URL 사망, 최신 버전 재수집 필요"
-  },
-  {
-   "package": "com.joara.mobile",
-   "label": "웹소설 조아라",
-   "icon_url": "https://git.senia.kr/app/com.joara.mobile/ic_launcher.png",
-   "official_download": null,
-   "legacy": {
-    "update_history_url": "https://git.senia.kr/app/com.joara.mobile/update_history.json",
-    "is_update_target": true,
-    "is_patched": false
-   },
-   "variants": [
-    {
-     "version": "3.0.6",
-     "version_code": 30006005,
-     "min_sdk": 19,
-     "target_sdk": null,
-     "abis": [],
-     "url": "http://repo.senia.kr/sem/app/com.joara.mobile/files/3.0.6.apk",
-     "size": 61913493,
-     "sha256": null,
-     "release_date": "2023-08-11",
-     "source": {
-      "type": "mirror",
-      "name": "repo.senia.kr (legacy)"
-     },
-     "verified": false,
-     "status": "dead",
-     "last_check": "2026-11-29"
-    }
-   ],
-   "patches": [],
-   "notes": "legacy import — URL 사망, 최신 버전 재수집 필요"
-  },
-  {
-   "package": "com.kyobo.tocsoda",
-   "label": "웹소설 톡소다",
-   "icon_url": "https://git.senia.kr/app/com.kyobo.tocsoda/ic_launcher.png",
-   "official_download": null,
-   "legacy": {
-    "update_history_url": "https://git.senia.kr/app/com.kyobo.tocsoda/update_history.json",
-    "is_update_target": true,
-    "is_patched": false
-   },
-   "variants": [
-    {
-     "version": "2.3.1",
-     "version_code": 147,
-     "min_sdk": 21,
-     "target_sdk": null,
-     "abis": [],
-     "url": "http://repo.senia.kr/sem/app/com.kyobo.tocsoda/files/2.3.1.apk",
-     "size": 9121139,
-     "sha256": null,
-     "release_date": "2023-01-03",
-     "source": {
-      "type": "mirror",
-      "name": "repo.senia.kr (legacy)"
-     },
-     "verified": false,
-     "status": "dead",
-     "last_check": "2026-11-29"
-    }
-   ],
-   "patches": [],
-   "notes": "legacy import — URL 사망, 최신 버전 재수집 필요"
+   "package": "com.nhn.android.nbooks.full",
+   "label": "네이버 시리즈",
+   "variants": [],
+   "notes": "조회 실패"
   },
   {
    "package": "com.kakao.page",
    "label": "카카오페이지",
-   "icon_url": "https://git.senia.kr/app/com.kakao.page/ic_launcher.png",
-   "official_download": null,
-   "legacy": {
-    "update_history_url": "https://git.senia.kr/app/com.kakao.page/update_history.json",
-    "is_update_target": true,
-    "is_patched": false
-   },
    "variants": [
     {
-     "version": "7.8.3.4034",
-     "version_code": 23004034,
+     "version": null,
+     "version_code": null,
+     "min_sdk": null,
+     "target_sdk": null,
+     "splits": [],
+     "format": "apk",
+     "url": "https://d.apkpure.com/b/XAPK/com.kakao.page?version=latest",
+     "size": 121516771,
+     "sha256": null,
+     "status": "remote",
+     "source": {
+      "type": "mirror",
+      "name": "apkpure"
+     },
+     "last_check": "2026-11-29"
+    }
+   ],
+   "patches": []
+  },
+  {
+   "package": "com.novelpia.android.me",
+   "label": "노벨피아",
+   "variants": [
+    {
+     "version": "30.73",
+     "version_code": "120",
+     "min_sdk": 30,
+     "target_sdk": "36",
+     "splits": [
+      "config.en",
+      "config.fr",
+      "config.mdpi"
+     ],
+     "format": "xapk",
+     "url": "https://d.apkpure.com/b/XAPK/com.novelpia.android.me?version=latest",
+     "size": 20140430,
+     "sha256": null,
+     "status": "remote",
+     "source": {
+      "type": "mirror",
+      "name": "apkpure"
+     },
+     "last_check": "2026-11-29"
+    }
+   ],
+   "patches": []
+  },
+  {
+   "package": "kr.munpia.forandroid",
+   "label": "문피아",
+   "variants": [
+    {
+     "version": "6.1.2",
+     "version_code": "336",
      "min_sdk": 23,
-     "target_sdk": null,
-     "abis": [],
-     "url": "http://repo.senia.kr/sem/app/com.kakao.page/files/7.8.3.4034.apk",
-     "size": 37580110,
+     "target_sdk": "36",
+     "splits": [
+      "config.de",
+      "config.en",
+      "config.ko",
+      "config.my",
+      "config.ru",
+      "config.arm64_v8a",
+      "config.vi",
+      "config.xhdpi",
+      "config.zh",
+      "config.it",
+      "config.in",
+      "config.ja",
+      "config.pt",
+      "config.th",
+      "config.fr",
+      "config.es",
+      "config.hi",
+      "config.tr",
+      "config.ar"
+     ],
+     "format": "xapk",
+     "url": "https://d.apkpure.com/b/XAPK/kr.munpia.forandroid?version=latest",
+     "size": 28713252,
      "sha256": null,
-     "release_date": "2023-08-14",
+     "status": "remote",
      "source": {
       "type": "mirror",
-      "name": "repo.senia.kr (legacy)"
+      "name": "apkpure"
      },
-     "verified": false,
-     "status": "dead",
      "last_check": "2026-11-29"
     }
    ],
-   "patches": [],
-   "notes": "legacy import — URL 사망, 최신 버전 재수집 필요"
+   "patches": []
   },
   {
-   "package": "com.kakao.page.onestore",
-   "label": "카카오페이지 완전판",
-   "icon_url": "https://git.senia.kr/app/com.kakao.page.onestore/ic_launcher.png",
-   "official_download": null,
-   "legacy": {
-    "update_history_url": "https://git.senia.kr/app/com.kakao.page.onestore/update_history.json",
-    "is_update_target": true,
-    "is_patched": false
-   },
+   "package": "com.joara.mobile",
+   "label": "조아라",
    "variants": [
     {
-     "version": "7.12.0.4436",
-     "version_code": 23004436,
-     "min_sdk": 23,
+     "version": null,
+     "version_code": null,
+     "min_sdk": null,
      "target_sdk": null,
-     "abis": [],
-     "url": "http://repo.senia.kr/sem/app/com.kakao.page.onestore/files/7.12.0.4436.apk",
-     "size": 44926229,
+     "splits": [],
+     "format": "apk",
+     "url": "https://d.apkpure.com/b/XAPK/com.joara.mobile?version=latest",
+     "size": 42226961,
      "sha256": null,
-     "release_date": "2024-01-30",
+     "status": "remote",
      "source": {
       "type": "mirror",
-      "name": "repo.senia.kr (legacy)"
+      "name": "apkpure"
      },
-     "verified": false,
-     "status": "dead",
      "last_check": "2026-11-29"
     }
    ],
-   "patches": [],
-   "notes": "legacy import — URL 사망, 최신 버전 재수집 필요"
+   "patches": []
   },
   {
-   "package": "com.incube.epub.pad",
-   "label": "크레마 전자도서관 (YES24)",
-   "icon_url": "https://git.senia.kr/app/com.incube.epub.pad/ic_launcher.png",
-   "official_download": null,
-   "legacy": {
-    "update_history_url": "https://git.senia.kr/app/com.incube.epub.pad/update_history.json",
-    "is_update_target": true,
-    "is_patched": false
-   },
+   "package": "com.amazon.kindle",
+   "label": "Amazon Kindle",
    "variants": [
     {
-     "version": "1.4.85",
-     "version_code": 4084,
-     "min_sdk": 15,
+     "version": null,
+     "version_code": null,
+     "min_sdk": null,
      "target_sdk": null,
-     "abis": [],
-     "url": "http://repo.senia.kr/sem/app/com.incube.epub.pad/files/1.4.85.apk",
-     "size": 25591830,
+     "splits": [],
+     "format": "apk",
+     "url": "https://d.apkpure.com/b/XAPK/com.amazon.kindle?version=latest",
+     "size": 152978367,
      "sha256": null,
-     "release_date": "2023-04-03",
+     "status": "remote",
      "source": {
       "type": "mirror",
-      "name": "repo.senia.kr (legacy)"
+      "name": "apkpure"
      },
-     "verified": false,
-     "status": "dead",
      "last_check": "2026-11-29"
     }
    ],
-   "patches": [],
-   "notes": "legacy import — URL 사망, 최신 버전 재수집 필요"
+   "patches": []
   },
   {
-   "package": "jp.kakao.piccoma",
-   "label": "픽코마 ピッコマ",
-   "icon_url": "https://git.senia.kr/app/jp.kakao.piccoma/ic_launcher.png",
-   "official_download": null,
-   "legacy": {
-    "update_history_url": "https://git.senia.kr/app/jp.kakao.piccoma/update_history.json",
-    "is_update_target": true,
-    "is_patched": false
-   },
+   "package": "com.overdrive.mobile.android.libby",
+   "label": "Libby",
    "variants": [
     {
-     "version": "6.10.0",
-     "version_code": 956,
-     "min_sdk": 21,
+     "version": null,
+     "version_code": null,
+     "min_sdk": null,
      "target_sdk": null,
-     "abis": [],
-     "url": "http://repo.senia.kr/sem/app/jp.kakao.piccoma/files/6.10.0.apk",
-     "size": 55802189,
+     "splits": [],
+     "format": "apk",
+     "url": "https://d.apkpure.com/b/XAPK/com.overdrive.mobile.android.libby?version=latest",
+     "size": 4314084,
      "sha256": null,
-     "release_date": "2023-06-14",
+     "status": "remote",
      "source": {
       "type": "mirror",
-      "name": "repo.senia.kr (legacy)"
+      "name": "apkpure"
      },
-     "verified": false,
-     "status": "dead",
      "last_check": "2026-11-29"
     }
    ],
-   "patches": [],
-   "notes": "legacy import — URL 사망, 최신 버전 재수집 필요"
+   "patches": []
   }
  ]
 }

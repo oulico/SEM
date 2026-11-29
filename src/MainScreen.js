@@ -1,4 +1,5 @@
 import React, {useEffect, useContext, useState, useRef, createRef} from 'react';
+import {CATALOG_URL} from './Config';
 import {
   SafeAreaView,
   StyleSheet,
@@ -865,7 +866,7 @@ const MainScreen = ({navigation, route}) => {
 
 
       // download update.json
-      const url = 'https://git.senia.kr/update.json';
+      const url = CATALOG_URL;
       const downloadfilePath = `file://${RNFS.CachesDirectoryPath}/update.json`;
 
       // update.json이 이미 있는 경우 삭제

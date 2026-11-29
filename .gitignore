@@ -61,3 +61,7 @@ buck-out/
 
 # signing
 *.jks
+
+# 미러 산출물(대용량, R2로 업로드)
+mirror/
+catalog/apps.mirrored.json

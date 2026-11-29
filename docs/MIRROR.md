@@ -1,0 +1,83 @@
+# 배포/미러 구조 (Cloudflare R2)
+
+## 왜 직접 미러인가
+
+기존 SEM은 벤더 APK를 `repo.senia.kr` 한 곳에 모아 두고 배포했다. 그 서버가 죽자(2026-11 기준 32/32 전부 522)
+앱 가치는 0이 됐다. 벤더 공식 URL만 쓰는 방식도 한계가 있다:
+
+| 방식 | 문제 |
+|---|---|
+| 벤더 공식 CDN 직결 | 리디처럼 **현재 버전만 호스팅**하는 곳은 구기기용 구버전을 못 준다. URL 스키마도 벤더마다 제각각이고 예고 없이 바뀐다 |
+| 벤더 스토어 딥링크 | 구기기에는 "호환되지 않음"으로 아예 안 보인다 |
+| 무료 미러(apkpure 등) | 우리 통제 밖. 속도/가용성/약관/악성코드 위험 |
+
+→ **우리가 직접 미러를 운영**하는 것이 가장 믿음직하다. 원본(벤더 공식)에서 받아 해시를 검증하고, 우리가 호스팅한다.
+
+## 구조
+
+```
+[수집]  scripts/build_catalog.py   벤더 공식 / 미러에서 최신판 메타데이터(minSdk·splits·versionCode) 실측
+   │
+[검증]  scripts/xapk_meta.py       전체 다운로드 없이 zip 중앙디렉터리만 읽어 호환성 확인
+   │
+[스테이징] scripts/mirror_stage.py  mirror/<package>/<version>/<file> 로 정리 + sha256 계산
+   │                              → catalog/apps.mirrored.json (url/sha256/size 기록)
+[배포]  scripts/r2_publish.sh      rclone(S3 호환)로 R2 버킷에 증분 동기화
+   │
+[소비]  앱: 카탈로그 JSON + APK/XAPK 다운로드 (R2 공개 도메인 또는 커스텀 도메인)
+```
+
+R2를 쓰는 이유: 오리진 이그레스 무료, S3 호환(rclone/aws-cli 그대로 사용), 커스텀 도메인 + CDN 연결 가능,
+GitHub Releases(파일 2GB 제한, 릴리스 단위 관리)보다 대량 파일 갱신에 적합.
+
+## 준비물 (1회)
+
+1. Cloudflare 계정 → R2 활성화 → 버킷 생성: `sem-mirror`
+2. R2 → Manage R2 API Tokens → **Object Read & Write** 토큰 생성
+   - Access Key ID / Secret Access Key / Account ID 확보
+3. 버킷 → Settings → Public access
+   - 간단: **R2.dev 공개 URL** 활성화 → `https://pub-xxxxxxxx.r2.dev`
+   - 권장: 커스텀 도메인(예: `mirror.example.com`) 연결 — 캐시·속도·브랜딩
+4. `~/Work/SEM/keys/cloudflare.env` (chmod 600) 에 값 입력:
+   ```
+   CF_ACCOUNT_ID=...
+   R2_ACCESS_KEY_ID=...
+   R2_SECRET_ACCESS_KEY=...
+   R2_BUCKET=sem-mirror
+   R2_PUBLIC_BASE=https://pub-xxxxxxxx.r2.dev
+   ```
+
+## 발행
+
+```bash
+source ~/Work/SEM/repo/scripts/env.sh
+cd ~/Work/SEM/repo
+
+# 1) 카탈로그 갱신(최신 버전·minSdk 실측)
+python3 scripts/build_catalog.py
+
+# 2) 받아둔 APK/XAPK 를 미러 트리로 스테이징 (해시 계산 + 카탈로그에 반영)
+python3 scripts/mirror_stage.py --catalog catalog/apps.json \
+    --files ~/Work/SEM/data/kyobo.xapk:com.kyobo.ebook.common.b2c:3.9.14 \
+    --out mirror/ --public-base "$R2_PUBLIC_BASE"
+
+# 3) R2 업로드 (증분, 체크섬 비교)
+scripts/r2_publish.sh mirror/
+```
+
+## 앱 쪽 연결
+
+`src/Config.js` 한 곳에서 관리한다.
+
+```js
+export const CATALOG_URL = 'https://<R2_PUBLIC_BASE>/catalog/update.json';
+```
+
+카탈로그도 R2에 올리면 서버·CDN·파일이 한 곳으로 통일된다(GitHub raw 폴백 유지).
+
+## 다음 단계 (아직 안 된 것)
+
+- [ ] 카탈로그 JSON **Ed25519 서명** + 앱에서 검증 (현재는 무서명 = 공급망 리스크)
+- [ ] 다운로드 직후 `sha256` 검증 후 설치 (현재 미구현)
+- [ ] R2 앞단 캐시 규칙(ETag/Immutable) — 객체 키가 `<pkg>/<version>/<file>` 라 immutable 지정 가능
+- [ ] 오래된 버전 자동 정리(수명 주기 규칙)
