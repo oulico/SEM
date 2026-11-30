@@ -1,5 +1,6 @@
 import React, {useEffect, useContext, useState, useRef, createRef} from 'react';
 import {CATALOG_URL} from './Config';
+import {verifyCatalogSignature} from './CatalogSigning';
 import {
   SafeAreaView,
   StyleSheet,
@@ -698,6 +699,28 @@ const MainScreen = ({navigation, route}) => {
 
 
   // 기기에 설치된 앱 리스트를 가져온다
+
+  // [sem-next] 카탈로그 서명(.sig) 다운로드 + Ed25519 검증
+  const verifyCatalogFile = async (jsonPath) => {
+    const sigUrl = `${CATALOG_URL}.sig${CATALOG_URL.includes('?') ? '&' : '?'}v=${Date.now()}`;
+    const sigPath = `${RNFS.CachesDirectoryPath}/update.json.sig`;
+    try {
+      const sigRes = await RNFS.downloadFile({fromUrl: sigUrl, toFile: sigPath}).promise;
+      if (sigRes.statusCode !== 200) {
+        console.log('[catalog] 서명 파일 없음/실패:', sigRes.statusCode);
+        return false;
+      }
+      const jsonB64 = await RNFS.readFile(String(jsonPath).replace('file://', ''), 'base64');
+      const sigB64 = await RNFS.readFile(sigPath, 'utf8');
+      const ok = verifyCatalogSignature(jsonB64, sigB64);
+      console.log('[catalog] 서명 검증:', ok ? 'OK' : 'INVALID');
+      return ok;
+    } catch (e) {
+      console.log('[catalog] 서명 검증 예외:', e?.message);
+      return false;
+    }
+  };
+
   const readAppList = async (appList) => {
 
     const temp = await NativeModules.InstalledApps.getApps();
@@ -990,6 +1013,16 @@ const MainScreen = ({navigation, route}) => {
           console.log("res for saving file===", res);
           // const resultData = await RNFS.readFile(downloadfilePath, 'utf8');
           // console.log('resultData ::: ', resultData);
+          // [sem-next] 서명 검증 실패 시 카탈로그를 신뢰하지 않는다(변조 방어)
+          const catalogSignatureOk = await verifyCatalogFile(downloadfilePath);
+          if (!catalogSignatureOk) {
+            ToastAndroid.show('카탈로그 서명 검증에 실패해 새로고침을 중단합니다.', ToastAndroid.LONG);
+            setRefreshText('카탈로그 서명 검증 실패');
+            globalContextDispatch({type: 'SET_REFRESH_STATE', payload: false});
+            setTimeout(() => setIsAppRefresh(false), 1500);
+            return;
+          }
+
           const updateData = JSON.parse(await RNFS.readFile(downloadfilePath, 'utf8'));
           
           // console.log('update Data ::: ', JSON.stringify(updateData));
