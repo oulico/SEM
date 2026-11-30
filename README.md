@@ -38,7 +38,7 @@
 | 항목 | 원본(1.0.06) | 이 포크 |
 |---|---|---|
 | 카탈로그 | 외부 서버 1곳(현재 사망) | **저장소 내 JSON** + GitHub/CDN, 자동 갱신 파이프라인 |
-| APK 호스팅 | 자체 서버(사망, 링크 32/32 404) | **GitHub Releases 미러**(자체 운영, sha256 기록) |
+| APK 호스팅 | 자체 서버(사망, 링크 32/32 404) | **Cloudflare R2 미러**(자체 운영, sha256 기록 · GitHub Releases 백업) |
 | 설치 방식 | 단일 APK만 | **XAPK(AAB 스플릿) 지원** — `PackageInstaller` 세션으로 base+splits 설치 |
 | 버전 선택 | 수기로 적은 단일 버전 | **기기 API별 호환 최고 버전 자동 선택**(minSdk 실측) |
 | 카탈로그 URL | 코드에 하드코딩 | `src/Config.js` 한 곳 + 캐시버스터 |

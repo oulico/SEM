@@ -91,7 +91,14 @@ export const CATALOG_URL = 'https://<R2_PUBLIC_BASE>/catalog/update.json';
 3. **GitHub raw 는 `Cache-Control: max-age=300`** 이라 갱신이 최대 5분 늦게 보인다 → 앱이 카탈로그를 요청할 때
    `?v=<timestamp>` 캐시버스터를 붙인다(`src/MainScreen.js`). R2 커스텀 도메인은 캐시 규칙을 직접 제어할 수 있어 더 안전.
 
-## 현재 운영 상태 (2026-11-29)
+## 현재 운영 상태 (2026-11-30)
+
+- **미러 호스팅: Cloudflare R2 (운영 중)** — 버킷 `sem-mirror`, 공개 도메인 `https://pub-4e222128379e4d34bbb7d072d7235dd6.r2.dev`
+  객체 키 규칙: `<package>/<version>/<파일명>` (불변 → 캐시에 유리)
+  업로드: `scripts/r2_publish.sh mirror/` (rclone, S3 호환)
+- GitHub Releases(`mirror-2026-11`)는 **백업/대체 경로**로 유지.
+
+### 이전 상태 (2026-11-29)
 
 - **미러 호스팅: GitHub Releases** (`mirror-2026-11`) — 자산 4개, 전부 HTTP 200 확인.
   `https://github.com/<user>/SEM/releases/download/mirror-2026-11/<파일명>`
