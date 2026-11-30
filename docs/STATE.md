@@ -101,3 +101,14 @@ adb -s ce031713a39650d10c install -r app-arm64-v8a-release.apk
 키 관리 주의:
 - 개인키를 잃으면 카탈로그 갱신 불가 → 별도 백업 필요
 - 공개키를 교체하면 앱도 함께 배포해야 함(구버전 앱은 새 카탈로그 거부)
+
+## 2026-11-30 세션 5 — Cloudflare R2 전환 완료
+
+- [x] R2 버킷 `sem-mirror` 생성, rclone(S3 호환)로 `mirror/` 375MB 업로드
+- [x] 카탈로그 URL을 R2 공개 도메인(`pub-*.r2.dev`, 키 규칙 `<pkg>/<version>/<file>`)으로 치환 후 **재서명**
+- [x] 실기기 E2E(Galaxy S8, API 28): 앱에서 R2 카탈로그 수신 → 알라딘 eBook 112MB 다운로드 → **스플릿 설치 성공**(2026.6.11, base+armeabi_v7a)
+- [x] GitHub Releases(`mirror-2026-11`)는 백업 경로로 유지
+
+비고:
+- R2.dev 공개 도메인은 rate limit이 있어 대량 배포 시 커스텀 도메인 권장.
+- `r2_publish.sh`는 체크섬 증분 동기화 → 재업로드 시 바뀐 파일만 전송.
