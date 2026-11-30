@@ -89,3 +89,15 @@ adb -s ce031713a39650d10c install -r app-arm64-v8a-release.apk
 - [ ] Cloudflare R2 자격증명 입력 후 실제 업로드(`keys/cloudflare.env`)
 - [ ] 리디 26.2.1 확보(공식 CDN은 최신판만, apkpure 최신판은 minSdk 32)
 - [ ] 카탈로그 서명 + APK sha256 검증
+
+## 2026-11-30 세션 4 — 카탈로그 서명
+
+- [x] Ed25519 키 생성(`keys/catalog-signing.pem`, 오프라인) + 공개키 앱 내장(`src/CatalogSigning.js`)
+- [x] `scripts/sign_catalog.py` → `catalog/update.json.sig` (openssl pkeyutl -rawin)
+- [x] 앱: `.sig` 다운로드 → 검증 실패 시 새로고침 중단(목록 갱신 안 함)
+- [x] Hermes에 `Buffer`가 없어 tweetnacl-util 사용 불가 → 자체 base64 디코더로 대체
+- [x] 실기기 검증(Galaxy S8, API 28): 정상 카탈로그 수락 / **label 변조 카탈로그 거부**(HACKED-리디 미표시)
+
+키 관리 주의:
+- 개인키를 잃으면 카탈로그 갱신 불가 → 별도 백업 필요
+- 공개키를 교체하면 앱도 함께 배포해야 함(구버전 앱은 새 카탈로그 거부)
